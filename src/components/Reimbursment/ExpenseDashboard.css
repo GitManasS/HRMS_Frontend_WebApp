@@ -1,0 +1,204 @@
+/* Main container styles */
+.dashboard-container {
+  padding: 24px;
+  background: linear-gradient(135deg, var(--gray-50) 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+/* Table styles */
+.MuiTable-root {
+  min-width: 650px;
+}
+
+.MuiTableCell-head {
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-200) 100%) !important;
+  border-bottom: 2px solid var(--gray-200) !important;
+  color: var(--gray-600) !important;
+}
+
+.MuiTableRow-root:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Card styles */
+.MuiCard-root {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.MuiCard-root:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Button styles */
+.MuiButton-contained {
+  text-transform: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.MuiButton-contained:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.MuiButton-containedPrimary {
+  background: linear-gradient(135deg, var(--primary-400) 0%, #5C85FF 100%) !important;
+}
+
+.MuiButton-containedSecondary {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+}
+
+.MuiButton-outlined {
+  border-radius: 12px !important;
+  border-width: 2px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .MuiTable-root {
+    min-width: 300px;
+  }
+
+  .MuiTableCell-root {
+    padding: 12px 8px !important;
+  }
+
+  .MuiButton-root {
+    font-size: 0.875rem !important;
+    padding: 8px 16px !important;
+  }
+  
+  .MuiCard-root {
+    border-radius: 12px !important;
+  }
+  
+  .MuiTab-root {
+    min-width: auto !important;
+    padding: 8px 12px !important;
+  }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Animation for cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.MuiGrid-item {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Delay animations for grid items */
+.MuiGrid-item:nth-child(1) { animation-delay: 0.1s; }
+.MuiGrid-item:nth-child(2) { animation-delay: 0.2s; }
+.MuiGrid-item:nth-child(3) { animation-delay: 0.3s; }
+.MuiGrid-item:nth-child(4) { animation-delay: 0.4s; }
+.MuiGrid-item:nth-child(5) { animation-delay: 0.5s; }
+.MuiGrid-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* Tab styles */
+.MuiTabs-root {
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-200) 100%) !important;
+}
+
+.MuiTab-root {
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.MuiTab-root:hover {
+  background-color: rgba(102, 126, 234, 0.08) !important;
+}
+
+/* Paper elevation enhancements */
+.MuiPaper-elevation1 {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.MuiPaper-elevation2 {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.MuiPaper-elevation3 {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Chip styles */
+.MuiChip-root {
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.MuiChip-outlined {
+  border-width: 2px !important;
+}
+
+/* TextField enhancements */
+.MuiOutlinedInput-root {
+  border-radius: 12px !important;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--primary-400) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--primary-400) !important;
+  border-width: 2px !important;
+}

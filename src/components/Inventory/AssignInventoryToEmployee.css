@@ -1,0 +1,263 @@
+/* ========== COMMENTED OUT ORIGINAL CSS STYLES ========== */
+/* Keeping original styles commented for reference */
+
+/* Main layout */
+/* .inventory-assignment-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.inventory-assignment-main-content {
+  display: flex;
+  flex: 1;
+}
+
+.inventory-assignment-container {
+  flex: 1;
+  padding: 2rem;
+  margin-left: 20px; /* Adjust based on your sidebar width */
+/* }
+
+/* Card styling */
+/* .inventory-assignment-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.inventory-assignment-title {
+  color: #2c3e50;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-icon {
+  margin-right: 10px;
+  color: #3498db;
+}
+
+/* Form styling */
+/* .inventory-assignment-form {
+  margin-top: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.95rem;
+}
+
+.input-icon {
+  margin-right: 8px;
+  color: #7f8c8d;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  outline: none;
+}
+
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+/* Button styling */
+/* .form-actions {
+  text-align: center;
+  margin-top: 1.5rem;
+} */
+
+/* ========== NEW MATERIAL-UI COMPATIBLE STYLES ========== */
+/* Main layout - keeping essential layout structure */
+.inventory-assignment-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.inventory-assignment-main-content {
+  display: flex;
+  flex: 1;
+}
+
+/* .assign-inventory-submit-button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  font-weight: 600;
+  min-width: 180px;
+} */
+
+/* .assign-inventory-submit-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  /* min-width: 220px; */
+  /* display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:250px;
+  margin-right:300px;
+}
+
+.assign-inventory-submit-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* .submit-button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+} */
+
+/* .button-loading {
+  display: inline-block;
+}
+
+.button-loading::after {
+  content: "...";
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: "."; }
+  40% { content: ".."; }
+  60%, 100% { content: "..."; }
+}
+
+/* Messages */
+/* .success-message {
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.error-message {
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  background-color: #f8d7da;
+  color: #721c24;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Responsive design */
+/* @media (max-width: 992px) {
+  .inventory-assignment-container {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+  
+  .inventory-assignment-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .inventory-assignment-main-content {
+    flex-direction: column;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .inventory-assignment-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .inventory-assignment-container {
+    padding: 1rem;
+  }
+  
+  .inventory-assignment-card {
+    padding: 1rem;
+  }
+  
+  .form-input {
+    padding: 0.65rem;
+  }
+  
+  /* .submit-button {
+   width: 50%;
+    margin-left:300px;
+  } */
+
+  /* .assign-inventory-submit-button {
+    width: 50%;
+     margin-left:300px;
+   }
+} */
+
+/* ========== RESPONSIVE DESIGN FOR MATERIAL-UI ========== */
+@media (max-width: 768px) {
+  .inventory-assignment-main-content {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+
+
+
+
+

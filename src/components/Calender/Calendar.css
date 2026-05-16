@@ -1,0 +1,571 @@
+.calendar-view-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--gray-50);
+  max-width: 1250px;
+  width: 75%;
+  margin-left: 320px;
+  margin-top: 0px;
+}
+
+.react-calendar__month-view__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.react-calendar {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.calendar-tile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.calendar-event {
+  color: white;
+  border-radius: 4px;
+  padding: 2px 5px;
+  margin: 2px 0;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.calendar-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.calendar-modal h2 {
+  margin-bottom: 15px;
+  color: var(--gray-800);
+}
+
+.calendar-modal select,
+.calendar-modal input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--gray-300);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.save-button,
+.cancel-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.save-button {
+  background-color: var(--success);
+  color: white;
+}
+
+.cancel-button {
+  background-color: var(--error);
+  color: white;
+}
+
+.react-calendar__month-view__days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+}
+
+.react-calendar__tile {
+  min-width: 130px;
+  box-sizing: border-box;
+}
+
+/* Styles for the event list popup */
+.event-list-popup {
+  position: absolute;
+  top: 141px;
+  left: 60%;
+  transform: translateX(-50%);
+  width: 270px;
+  background-color: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.event-list-content h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--gray-800);
+}
+
+.event-list-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.event-list-content li {
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.event-list-content li:last-child {
+  border-bottom: none;
+}
+
+.close-button {
+  background-color: var(--error);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  margin-left: 85px;
+}
+
+.close-button:hover {
+  color: var(--error);
+  background-color: white;
+  border: 2px solid var(--error);
+}
+
+.add-event-button {
+  position: relative;
+  top: -20px; /* Adjusts the vertical position */
+  padding: 10px 13px; /* Makes the button smaller */
+  font-size: 15px; /* Smaller font size */
+  font-weight: 700;
+  color: var(--primary-700); /* Darker color on hover */
+  background-color: white;
+  border: 2px solid var(--primary-700);
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s;
+  width: 170px;
+  border-radius: 10px;
+}
+
+.add-event-button:hover {
+  background-color: var(--primary-500); /* Button color */
+  color: white;
+}
+
+.calendar-tile-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Ensures that content starts from the top */
+  padding-top: 10px; /* Adds space above events */
+  padding-left: 5px; /* Adds some space on the left */
+}
+
+.calendar-event,
+.multiple-events {
+  font-size: 12px;
+  line-height: 1.2;
+  margin-top: 5px; /* Adds space between the date and event content */
+}
+
+.multiple-events {
+  font-weight: bold;
+  color: brown; /* You can customize the color */
+}
+
+.calendar-event {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--gray-800); /* Default color for event names */
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.calendar-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: 900px;
+}
+
+.modal-content-scrollable {
+  max-height: 300px; /* Adjust height as needed */
+  overflow-y: auto; /* Enables vertical scrolling */
+  overflow-x: hidden; /* Disables horizontal scrolling */
+  padding-right: 10px; /* For better spacing if scrollbar appears */
+}
+
+.modal-content-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content-scrollable::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+}
+
+.modal-content-scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gray-500);
+}
+
+/* Container for the event list popup */
+.event-list-popup {
+  position: fixed; /* Fixed to the screen */
+  transform: translate(-50%, -50%); /* Center it */
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 80%;
+  max-width: 300px;
+  border-radius: 8px;
+  z-index: 1000;
+  overflow-y: auto; /* Allow scroll if events overflow */
+  margin-top: 127px;
+}
+
+/* Title style */
+.event-list-popup h3 {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: var(--gray-800);
+}
+
+/* Style for event items */
+.event-item {
+  background-color: var(--gray-50);
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid var(--gray-200);
+  font-size: 0.95rem;
+  color: var(--gray-800);
+}
+
+.event-item p {
+  margin: 0;
+}
+
+/* Styling for the close button */
+.event-list-popup button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  background-color: #ff5c5c; /* Red color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.event-list-popup button:hover {
+  background-color: #ff3333; /* Darker red on hover */
+}
+
+/* Responsiveness for small screens */
+@media (max-width: 600px) {
+  .event-list-popup {
+    width: 90%;
+  }
+
+  .event-item {
+    font-size: 1rem; /* Smaller text for smaller screens */
+  }
+}
+
+.success-popup {
+  position: fixed;
+  top: 100px;
+  right: 530px;
+  background-color: var(--success);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.success-popup p {
+  margin: 0;
+}
+
+.time-input-container {
+  position: relative;
+}
+
+.time-input {
+  padding-left: 100px; /* Adjust for placeholder text width */
+}
+
+.time-placeholder {
+  position: absolute;
+  left: 10px; /* Adjust as needed */
+  top: 50%;
+  transform: translateY(-50%);
+  color: grey;
+  pointer-events: none;
+  font-size: 14px;
+}
+
+/* Style the container for each event item */
+.event-item {
+  display: flex;
+  justify-content: space-between; /* Ensure space between text and icon */
+  align-items: center; /* Vertically center the text and icon */
+  margin-bottom: 10px; /* Add space between events if needed */
+}
+
+/* Optional: Style the event text if necessary */
+.event-text {
+  flex: 1; /* Ensures text takes all available space */
+  margin: 0; /* Remove default margin */
+}
+
+/* Style for the delete icon */
+.delete-icon {
+  font-size: 16px; /* Set size for the icon */
+  color: red; /* Color of the icon */
+  cursor: pointer; /* Make it clickable */
+  margin-left: 10px; /* Add space between text and icon */
+}
+
+.delete-icon:hover {
+  color: darkred; /* Change color on hover */
+}
+
+/* Add these styles to your Calendar.css file */
+
+/* Ensure all dates are visible */
+.react-calendar__tile {
+  color: #000 !important; /* Force black color for all dates */
+  font-weight: normal !important;
+  height: 40px !important; /* Ensure consistent height */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Style for weekend dates (red color) */
+.react-calendar__month-view__days__day--weekend {
+  color: #d10000 !important; /* Keep weekends red */
+}
+
+/* Style for the current day */
+.react-calendar__tile--now {
+  background: #ffff76 !important;
+  color: #000 !important;
+}
+
+/* Style for the active/selected day */
+.react-calendar__tile--active {
+  background: #1E40AF !important;
+  color: white !important;
+}
+
+/* Ensure navigation buttons are visible */
+.react-calendar__navigation button {
+  color: #000 !important;
+  min-width: 44px !important;
+  background: none !important;
+  font-size: 16px !important;
+  margin-top: 8px !important;
+}
+
+/* Make sure the calendar has proper contrast */
+.react-calendar {
+  background: white !important;
+  border: 1px solid #a0a096 !important;
+}
+
+/* Style for day labels (Su, Mo, Tu, etc.) */
+.react-calendar__month-view__weekdays__weekday {
+  color: #000 !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none !important;
+}
+
+.react-calendar {
+  background-color: white !important;
+  color: black !important;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background-color: #e6e6e6 !important;
+}
+
+.calendar-view-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--gray-50);
+  max-width: 1250px;
+  width: 75%;
+  margin-left: 320px;
+  margin-top: 50px;
+  min-height: calc(100vh - 150px);
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.react-calendar__month-view__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.react-calendar {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.calendar-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.calendar-modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.calendar-modal h2 {
+  margin-bottom: 15px;
+  color: var(--gray-800);
+}
+
+.calendar-modal select,
+.calendar-modal input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--gray-300);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.save-button,
+.cancel-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 48%;
+}
+
+.save-button {
+  background-color: var(--success);
+  color: white;
+}
+
+.cancel-button {
+  background-color: var(--error);
+  color: white;
+}
+
+/* Update your existing .event-list-popup styles */
+.event-list-popup {
+  position: fixed;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 80%;
+  max-width: 400px;
+  max-height: 70vh; /* Limit height to 70% of viewport */
+  border-radius: 8px;
+  z-index: 1000;
+  overflow-y: auto; /* Make it scrollable */
+}
+
+/* Add this to ensure the content area is scrollable */
+.event-list-content {
+  max-height: calc(70vh - 100px); /* Adjust based on your header/button space */
+  overflow-y: auto;
+  padding-right: 10px; /* Prevent content from touching scrollbar */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

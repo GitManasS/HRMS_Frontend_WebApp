@@ -1,0 +1,32 @@
+/* MG Works — component utilities (tokens live in index.css) */
+
+.mg-page {
+  padding: 1.5rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.mg-mesh-bg {
+  background-color: var(--mg-bg);
+  background-image: radial-gradient(ellipse 85% 55% at 10% -5%, rgba(124, 58, 237, 0.16), transparent),
+    radial-gradient(ellipse 70% 45% at 95% 0%, rgba(14, 165, 233, 0.11), transparent),
+    radial-gradient(ellipse 55% 35% at 50% 100%, rgba(99, 102, 241, 0.07), transparent);
+}
+
+html.dark .mg-mesh-bg {
+  background-image: radial-gradient(ellipse 80% 50% at 20% -10%, rgba(139, 92, 246, 0.22), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34, 211, 238, 0.1), transparent),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(59, 130, 246, 0.06), transparent);
+}
+
+/* Login hero — light: soft violet panel; dark: deep gradient */
+.mg-login-hero {
+  background: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 35%, #e0f2fe 100%);
+  border-right: 1px solid var(--mg-border);
+}
+
+html.dark .mg-login-hero {
+  background: linear-gradient(145deg, #1e1b4b 0%, #0c0c14 50%, #0f172a 100%);
+  border-right-color: var(--mg-border);
+}

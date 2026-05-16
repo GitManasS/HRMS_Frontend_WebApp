@@ -1,0 +1,86 @@
+/* Whiteboard area styling */
+.whiteboard-Area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align everything to the left */
+    padding: 20px;
+    margin-left: 50px; /* Moves the whole whiteboard to the left */
+    position: relative;
+    margin-left: 300px;
+  }
+  
+ 
+  .drawing-area canvas {
+    border: 2px solid var(--gray-200);
+    margin-top: 20px;
+    width: 100%; /* Ensures it spans the width */
+    height: 800px; /* Set height for better usability */
+  }
+  
+  /* Text area styling below icons */
+  .writetext textarea {
+    border: 1px solid var(--gray-300);
+    background-color: var(--gray-50);
+    padding: 10px;
+    font-size: 14px;
+    color: var(--gray-800);
+    resize: both;
+    width: 300px; /* Default width */
+    height: 100px; /* Default height */
+  }
+  
+ 
+  .controls {
+    display: flex;
+    align-items: center; /* Align all items vertically */
+    gap: 50px; /* Ensure consistent spacing between groups */
+    margin-bottom: 20px; /* Add space below the controls */
+    margin-top: 15px;
+  }
+  
+  .draw-controls, .text-controls {
+    display: flex;
+    align-items: center; /* Align icons and labels vertically */
+    gap: 20px; /* Add consistent spacing between items */
+  }
+  
+  .controls label, .text-controls button, .text-controls label {
+    font-size: 14px;
+    color: var(--gray-800); /* Ensure text is consistent and visible */
+    margin: 2px; /* Remove unnecessary margins */
+  }
+  
+  .text-controls button {
+    padding: 5px 10px;
+    cursor: pointer;
+    background-color: var(--gray-50);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+  }
+  
+  .text-controls input {
+    width: 60px; /* Set consistent width for inputs */
+    text-align: center; /* Center-align input values */
+  }
+  
+  button:hover {
+    background-color: var(--gray-200); /* Add hover effect for better interactivity */
+  }
+  
+  .heading-whiteborad{
+     margin-left: 500px;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-start; /* Aligns buttons to the left side of the container */
+    gap: 10px; /* Optional: Adds space between buttons */
+    
+  }
+  
+  .toolbar button {
+    padding: 10px 20px; /* Optional: Adds padding for better button appearance */
+    font-size: 16px; /* Optional: Adjust font size */
+    cursor: pointer;
+  }
+  

@@ -1,0 +1,281 @@
+
+   .chat-board-container {
+    display: flex;
+    height: 100vh; /* Full-screen height */
+    overflow: hidden;
+    margin-left: 300px;
+  }
+  
+  .sideboard-container {
+    width: 80%; 
+    min-width: 250px; 
+    background-color: var(--gray-50);
+    border-right: 1px solid var(--gray-200);
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .chat-board-content {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    padding:0px;
+    background-color: #fff;
+    overflow-y: auto;
+  }
+  
+  /* Chat messages container */
+  .chat-messages {
+    flex-grow: 1; /* Occupy all available space above the input */
+    padding: 10px;
+    margin-bottom: 10px;
+    overflow-y: auto; /* Scrollable if the content overflows */
+    border: 1px solid var(--gray-200); /* Border around chat messages */
+    background-color: var(--gray-50);
+  }
+  
+  /* Input form styling */
+  .chat-input-form {
+    display: flex;
+    padding: 10px;
+    border-top: 2px solid var(--gray-200);
+    background-color: var(--gray-50);
+  }
+  
+  .chat-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid var(--gray-200);
+    margin-right: 10px;
+  }
+  
+  .send-button {
+    background-color: var(--primary-500); /* chat send button */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 100px;
+    border-radius: 10%;
+    cursor: pointer;
+    width:190px;
+    margin-left: 500px;
+  }
+  
+  .main-container {
+    display: flex;
+    height: 100vh; 
+    gap: 20px; 
+  }
+  
+  
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .chat-message {
+    display: flex;
+    justify-content: flex-start;
+   
+  }
+  
+  .my-message {
+    justify-content: flex-end;
+    align-self: flex-end;
+    background-color: #D6E0FF;
+  }
+  
+  .other-message {
+    justify-content: flex-start;
+    align-self: flex-start;
+    background-color: #ffffff;
+  }
+  
+  .message-content-wrapper {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+ 
+  .message-content {
+    margin: 5px 0;
+    /* max-width: 800px;
+    width:80%; */
+    width:600px;
+  }
+  
+  .message-time {
+    font-size: 0.8em;
+    color: var(--gray-500);
+  }
+  
+
+  .emoji-direct-button {
+    font-size: 1.5em;
+    cursor: pointer;
+    width:50px;
+    background-color: var(--gray-50);
+    margin-right: 260px;
+    margin-top: -175px;
+  }
+
+  .emoji-picker-container {
+    position: absolute;
+    bottom: 0px;
+    right: 20px;
+    z-index: 10;
+  }
+  
+
+  .file-button {
+    padding: 10px 15px;
+    background-color: var(--primary-500);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .file-button:hover {
+    background-color: var(--primary-700);
+  }
+  
+
+  .message-time {
+    display: none; /* Ensures that the message time won't display */
+  }
+  
+  .chat-message .message-content-wrapper {
+    margin-bottom: 0; /* Remove any bottom margin if there's extra space */
+  }
+  
+
+  .file-input {
+  /* Ensure it's visible and clickable */
+  display: block;
+  width: 100%;
+}
+
+
+.message-content-wrapper {
+  position: relative;
+  padding: 8px;
+}
+
+.message-time {
+  font-size: 0.8rem;
+  color: #888;
+  margin-left: 8px;
+  display: inline-block;
+}
+
+strong {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.ql-editor img {
+  display: inline-block;  /* Makes sure the emoji is treated as inline */
+  vertical-align: middle; /* Align emoji in the same line as the text */
+  height: 1em;            /* Adjust size of the emoji to match the text */
+}
+
+
+
+
+
+
+
+
+
+
+
+.chat-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.video-thumbnail {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+
+.play-button {
+  font-size: 2em;
+  color: white;
+  text-align: center;
+}
+
+.file-preview a,
+.file-preview button {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap; /* Prevents text wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-preview .download-button {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: var(--primary-500);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap; /* Prevent line break */
+  text-overflow: ellipsis;
+}
+
+.file-preview img,
+.file-preview video {
+  max-width: 100%;
+  max-height: 100px;
+  cursor: pointer;
+}
+
+.video-preview-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.video-preview-container .video-overlay {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+.App {
+  /* text-align removed — was a CRA boilerplate leftover that cascaded into
+     custom-div layouts (e.g. Dashboard hero banner) and broke alignment.
+     Individual components set their own text-align via MUI. */
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.App-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}

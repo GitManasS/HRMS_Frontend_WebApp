@@ -1,0 +1,209 @@
+
+.holiday-list-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--gray-50);
+  /* margin-left: 250px; */
+  min-height: 100vh;
+  transition: margin 0.3s ease;
+}
+
+
+/* Holiday header styling */
+.holiday-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin-bottom: 20px;
+}
+
+/* Add Holiday Button */
+.add-holiday-button {
+  background: linear-gradient(45deg, var(--success), var(--success-light));
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 150px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin-right: -25px;
+}
+
+.add-holiday-button:hover {
+  background: linear-gradient(45deg, var(--success-light), var(--success));
+  transform: translateY(-2px);
+}
+
+/* Grid container for holiday cards */
+.holiday-card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  width: 90%;
+}
+
+/* Holiday card styling */
+.holiday-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.holiday-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Title inside holiday card */
+.admin-holiday-title {
+  font-size: 1.6rem;
+  margin-bottom: 0;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+/* Date and day styling */
+.holiday-date,
+.holiday-day {
+  font-size: 1rem;
+  margin: 10px 0;
+  color: var(--gray-500);
+}
+
+/* Delete button styling */
+.delete-button-holiday {
+  color: var(--error);
+  background-color: #fff;
+  border: 2px solid var(--error);
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 20px;
+  width: 120px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.delete-button-holiday:hover {
+  background-color: var(--error);
+  color: red;
+  border:2px solid var(--error);
+}
+
+/* Trash icon spacing */
+.trash-icon {
+  margin-right: 5px;
+}
+
+/* Loading & error messages */
+.loading-message,
+.error-message {
+  color: #888;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Holiday highlight card styling */
+.holiday-highlight {
+  background-color: #831717;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+/* Confirmation popup for actions */
+.confirmation-popup {
+  position: fixed;
+  top: 14%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: 250px;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.popup-content {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--gray-800);
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.popup-buttons button {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 3px;
+  background-color: var(--primary-500);
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.popup-buttons button:hover {
+  background-color: var(--primary-700);
+}
+
+@media (max-width: 960px) {
+  .holiday-list-container {
+    margin-left: 0;
+    margin-right: 20px;
+  }
+  .holiday-header {
+    width: 100%;
+  }
+  .holiday-card-container {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-holiday-button {
+    width: 130px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .admin-holiday-title {
+    font-size: 1.4rem;
+  }
+  .holiday-date,
+  .holiday-day {
+    font-size: 0.9rem;
+  }
+  .delete-button-holiday {
+    width: 110px;
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+  .confirmation-popup {
+    width: 220px;
+    padding: 10px;
+  }
+  .popup-buttons button {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+

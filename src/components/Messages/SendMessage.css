@@ -1,0 +1,273 @@
+/* Base Styles */
+.send-message-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.send-message-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.send-message-card {
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #1E40AF, #5C85FF);
+  color: white;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.card-header .icon {
+  margin-right: 10px;
+}
+
+.send-message-form {
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6e8efb;
+  box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* Select Dropdown Styles */
+.employee-select-dropdown .select__control {
+  border: 1px solid var(--gray-200);
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.employee-select-dropdown .select__control--is-focused {
+  border-color: #6e8efb;
+  box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.1);
+}
+
+.employee-select-dropdown .select__multi-value {
+  background-color: var(--gray-200);
+  border-radius: 4px;
+}
+
+.employee-select-dropdown .select__multi-value__label {
+  color: var(--gray-800);
+}
+
+/* File Upload Styles */
+.file-upload-container {
+  margin-top: 1rem;
+}
+
+.file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: var(--gray-200);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.file-upload-label:hover {
+  background-color: var(--gray-200);
+}
+
+.file-upload-label .icon {
+  margin-right: 8px;
+}
+
+.file-upload-input {
+  display: none;
+}
+
+.file-preview-container {
+  margin-top: 1rem;
+}
+
+.file-preview {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--gray-100);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.remove-file-btn {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  cursor: pointer;
+  margin-left: 8px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Button Styles */
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #1E40AF, #5C85FF);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  max-width: 200px;
+}
+
+.send-button:hover {
+  background: linear-gradient(135deg, #5b7cf9, #9666d8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(110, 142, 251, 0.2);
+}
+
+.send-button:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.send-button .icon {
+  margin-right: 8px;
+}
+
+/* Alert Styles */
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.alert.error {
+  background-color: #fff5f5;
+  color: #e53e3e;
+  border: 1px solid #fed7d7;
+}
+
+.alert.success {
+  background-color: #f0fff4;
+  color: #38a169;
+  border: 1px solid #c6f6d5;
+}
+
+.alert .icon {
+  margin-right: 8px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .send-message-container {
+    padding: 1rem;
+  }
+
+  .send-message-card {
+    border-radius: 8px;
+  }
+
+  .card-header {
+    padding: 1rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .send-message-form {
+    padding: 1rem;
+  }
+
+  .send-button {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-group input[type="text"],
+  .form-group textarea {
+    padding: 0.6rem;
+  }
+
+  .file-preview {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

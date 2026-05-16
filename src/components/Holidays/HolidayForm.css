@@ -1,0 +1,131 @@
+.holiday-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+  padding: 20px;
+  padding-left: 50px;
+  transition: padding 0.3s ease;
+}
+
+/* Form styling */
+.holiday-form-container .form {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Form hover effect */
+.holiday-form-container .form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Heading styling */
+.holiday-form-container .heading {
+  color: var(--gray-800);
+  margin: 20px 0 20px;
+  font-size: 30px;
+  text-align: center;
+}
+
+/* Form group styling */
+.holiday-form-container .form-group {
+  margin-bottom: 15px;
+}
+
+/* Label styling */
+.holiday-form-container .form-group .label {
+  display: block;
+  font-size: 16px;
+  color: var(--gray-500);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+/* Input field styling */
+.holiday-form-container .form-group .input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.holiday-form-container .form-group .input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Button styling */
+.holiday-form-container .button {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.holiday-form-container .button:hover {
+  background-color: var(--primary-700);
+}
+
+/* Success and error messages */
+.holiday-form-container .success-message {
+  color: #28a745;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.holiday-form-container .error-message {
+  color: #dc3545;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Button for adding a holiday, centered */
+.button-add-holiday {
+  width: 150px;
+  margin: 20px auto 0;
+}
+
+
+@media (max-width: 960px) {
+  .holiday-form-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .holiday-form-container .form {
+    padding: 20px;
+  }
+  .holiday-form-container .heading {
+    font-size: 26px;
+  }
+  .holiday-form-container .form-group .label {
+    font-size: 14px;
+  }
+  .holiday-form-container .form-group .input {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .holiday-form-container .button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}

@@ -1,0 +1,188 @@
+/* Main Layout */
+.attendance-portal-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+.attendance-content {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Attendance Card */
+.attendance-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.attendance-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.attendance-title {
+  color: var(--gray-800);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.current-date {
+  color: var(--gray-500);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Time Display */
+.time-display-container {
+  display: flex;
+  justify-content: space-around;
+  margin: 2rem 0;
+  gap: 1rem;
+}
+
+.time-display {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  flex: 1;
+  max-width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.time-label {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.time-value {
+  color: var(--gray-800);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+/* Buttons */
+.attendance-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.attendance-button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.attendance-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkin-button {
+  background-color: var(--success);
+  color: white;
+}
+
+.checkin-button:not(:disabled):hover {
+  background-color: var(--success);
+}
+
+.checkout-button {
+  background-color: var(--error);
+  color: white;
+}
+
+.checkout-button:not(:disabled):hover {
+  background-color: var(--error);
+}
+
+/* Messages */
+.attendance-messages {
+  text-align: center;
+  min-height: 24px;
+}
+
+.success-message {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.error-message {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.login-message {
+  color: var(--gray-500);
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .attendance-content {
+    padding: 1rem;
+  }
+
+  .time-display-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .time-display {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .attendance-actions {
+    flex-direction: column;
+  }
+
+  .attendance-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-card {
+    padding: 1.5rem;
+  }
+
+  .attendance-title {
+    font-size: 1.5rem;
+  }
+
+  .current-date {
+    font-size: 1rem;
+  }
+}
+
+

@@ -1,0 +1,294 @@
+/* Base Styles */
+  
+  /* Reimbursements Container */
+  .reimbursements-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  
+  .reimbursements-header {
+    margin-bottom: 2.5rem;
+  }
+  
+  .page-title {
+    color: var(--primary-500);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-subtitle {
+    color: var(--gray-500);
+  }
+  
+  /* Loading State */
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 1rem;
+  }
+  
+  .loading-text {
+    color: var(--gray-500);
+  }
+  
+  /* Error State */
+  .error-alert {
+    margin: 2rem 0;
+  }
+  
+  /* Empty State */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .empty-image {
+    width: 200px;
+    height: auto;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+  
+  .empty-text {
+    color: var(--primary-500);
+    margin-bottom: 0.5rem;
+  }
+  
+  .empty-subtext {
+    color: var(--gray-500);
+    margin-bottom: 1.5rem;
+    max-width: 400px;
+  }
+  
+  .empty-action {
+    margin-top: 1rem;
+  }
+  
+  /* Reimbursement Card */
+  .reimbursement-card {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .reimbursement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  .my-reimbursment-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background-color: white;
+    cursor: pointer;
+  }
+  
+  .card-header-left {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card-title {
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+  
+  .card-date {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+  }
+  
+  .card-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .card-amount {
+    font-weight: 600;
+    color: var(--primary-500);
+  }
+  
+  .expand-button {
+    margin-left: 0.5rem;
+  }
+  
+  /* Card Details */
+  .card-details {
+    padding: 1.25rem;
+    background-color: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+  }
+  
+  .details-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .detail-item {
+    flex: 1;
+    min-width: 150px;
+  }
+  
+  .detail-label {
+    display: block;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  
+  .detail-value {
+    font-weight: 500;
+  }
+  
+  .expenses-title {
+    color: var(--primary-500);
+    margin: 1rem 0;
+    font-weight: 600;
+  }
+  
+  .expenses-table {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  /* Expense Rows */
+  .expense-description {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .expense-note {
+    color: var(--gray-500);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+  
+  .expense-remark {
+    display: block;
+    color: var(--gray-500);
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+  
+  .file-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .file-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-500);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  
+  .file-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .my-reimbursment-card-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  
+    .card-header-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+  
+    .details-row {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .detail-item {
+      width: 100%;
+    }
+  
+    .expenses-table {
+      overflow-x: auto;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .reimbursements-container {
+      padding: 0 0.5rem;
+    }
+  
+    .page-title {
+      font-size: 1.5rem;
+    }
+  
+    .my-reimbursment-card-header,
+    .card-details {
+      padding: 1rem;
+    }
+  }
+
+
+ 
+
+
+
+
+
+
+
+  /* Reimbursements Container */
+.reimbursements-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background-color: white; /* Add white background */
+  border-radius: 8px;
+  padding: 2rem; /* Add more padding */
+}
+
+/* Card Header - Adjust to move expand button left */
+.card-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto; /* Push everything except expand button to the right */
+}
+
+.expand-button-container {
+  margin-right: 1rem; /* Add space between button and other elements */
+}
+
+/* Reimbursement Card - make it stand out less since container is white */
+.reimbursement-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Lighter shadow */
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--gray-200); /* Add subtle border */
+}
+
+.reimbursement-card:hover {
+  transform: none; /* Remove the lift effect */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1); /* Slightly stronger shadow */
+}

@@ -1,0 +1,10 @@
+
+.notification-icon {
+    position: absolute; /* Change from fixed to absolute */
+    top: 95px;
+    right: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  

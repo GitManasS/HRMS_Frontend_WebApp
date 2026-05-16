@@ -1,0 +1,302 @@
+/* Main Layout */
+.timesheet-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.timesheet-main-content {
+  display: flex;
+  flex: 1;
+  padding: 20px;
+  background-color: var(--gray-50);
+}
+
+.timesheet-form-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Header Styles */
+.timesheet-form-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.timesheet-form-title {
+  font-size: 28px;
+  color: var(--gray-800);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.timesheet-form-subtitle {
+  font-size: 16px;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+/* Form Styles */
+.timesheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: var(--gray-800);
+  font-weight: 500;
+}
+
+.form-input {
+  padding: 12px 15px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s;
+  background-color: var(--gray-100);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Tasks Section */
+.tasks-section {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 20px;
+  background-color: var(--gray-100);
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.tasks-title {
+  font-size: 18px;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+.add-task-button {
+  background-color: var(--primary-400);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-task-button:hover {
+  background-color: var(--primary-600);
+}
+
+/* Task Item Styles */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.task-input-group {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+}
+
+.task-name-input {
+  flex: 3;
+  padding: 10px 15px;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.task-duration-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.remove-task-button {
+  background-color: var(--error);
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.remove-task-button:hover {
+  background-color: var(--error);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-button {
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: var(--success);
+}
+
+/* Messages */
+.success-message {
+  color: var(--success);
+  background-color: rgba(39, 174, 96, 0.1);
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: var(--error);
+  background-color: rgba(231, 76, 60, 0.1);
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .timesheet-main-content {
+    padding: 15px;
+  }
+
+  .timesheet-form-container {
+    padding: 20px;
+  }
+
+  .task-input-group {
+    flex-direction: column;
+  }
+
+  .task-name-input,
+  .task-duration-input {
+    width: 100%;
+  }
+
+  .form-actions {
+    justify-content: center;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .timesheet-form-title {
+    font-size: 24px;
+  }
+
+  .timesheet-form-subtitle {
+    font-size: 14px;
+  }
+
+  .tasks-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .add-task-button {
+    width: 100%;
+  }
+}
+
+/* Main Layout */
+.timesheet-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.timesheet-main-content {
+  display: flex;
+  justify-content: flex-end; /* This will push content to the right */
+  flex: 1;
+  padding: 20px;
+  background-color: var(--gray-50);
+  padding-right: 5%; /* Add some right padding */
+}
+
+.timesheet-form-container {
+  width: 100%;
+  max-width: 900px;
+  margin-right: 100px; /* Shift container from the right */
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Design - Mobile View */
+@media (max-width: 768px) {
+  .timesheet-main-content {
+    padding: 15px;
+    justify-content: center; /* Center on mobile */
+  }
+
+  .timesheet-form-container {
+    margin-right: auto; /* Center on mobile */
+    margin-left: auto; /* Center on mobile */
+    padding: 20px;
+    width: 95%; /* Slightly narrower on mobile */
+  }
+}
+
+
+
+.total-hours-display {
+  padding: 10px;
+  background-color: var(--gray-50);
+  border-radius: 4px;
+  border: 1px solid var(--gray-200);
+  font-weight: bold;
+}

@@ -1,0 +1,353 @@
+/* Main Layout */
+.archived-employee-app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.archived-employee-main-content {
+  flex: 1;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+  margin-left: 250px;
+  margin-top:35px;
+}
+
+.archived-employee-main-content.sidebar-open {
+  margin-left: 0;
+}
+
+/* Header */
+.archived-employee-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.archived-employee-title {
+  font-size: 2.2rem;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.archived-employee-subtitle {
+  color: var(--gray-500);
+  font-size: 1rem;
+}
+
+.archived-icon {
+  color: var(--error);
+}
+
+/* Filter Section */
+.archived-filter-container {
+  margin-bottom: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.archived-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .archived-filter-box {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.archived-filter-select-wrapper,
+.archived-search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.archived-filter-icon,
+.archived-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  z-index: 1;
+}
+
+.archived-filter-select,
+.archived-search-input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.5rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s;
+}
+
+.archived-filter-select:focus,
+.archived-search-input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Stats Cards */
+.archived-employee-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.archived-stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.archived-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.archived-stat-card h3 {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.archived-stat-card p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+/* Employee Grid */
+.archived-employee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.archived-employee-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-left: 4px solid var(--error);
+}
+
+.archived-employee-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.archived-employee-card-header {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.archived-employee-name {
+  margin: 0;
+  color: var(--gray-800);
+  font-size: 1.3rem;
+}
+
+.archived-employee-id {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  margin-top: 0.3rem;
+}
+
+.archived-employee-details {
+  padding: 1rem 1.5rem;
+}
+
+.archived-detail-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  color: #34495e;
+}
+
+.archived-detail-icon {
+  margin-right: 0.8rem;
+  color: var(--gray-500);
+  width: 20px;
+  text-align: center;
+}
+
+.archived-employee-actions {
+  padding: 0 1.5rem 1.5rem;
+  text-align: right;
+}
+
+.archived-delete-btn {
+  background-color: var(--error);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.archived-delete-btn:hover {
+  background-color: var(--error);
+}
+
+/* No Results */
+.archived-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.archived-no-results-img {
+  max-width: 200px;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.archived-no-results h3 {
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.archived-no-results p {
+  color: var(--gray-500);
+}
+
+/* Loading and Error States */
+.archived-loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.archived-loading-spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid var(--primary-400);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.archived-error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.archived-error-alert {
+  background: #fff;
+  border-left: 4px solid var(--error);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  max-width: 500px;
+  width: 90%;
+}
+
+.archived-error-alert h3 {
+  color: var(--error);
+  margin-top: 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .archived-employee-main-content {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .archived-employee-title {
+    font-size: 1.8rem;
+  }
+
+  .archived-employee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archived-filter-select,
+  .archived-search-input {
+    padding: 0.7rem 1rem 0.7rem 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .archived-employee-main-content {
+    padding: 1rem;
+  }
+
+  .archived-employee-title {
+    font-size: 1.5rem;
+  }
+
+  .archived-employee-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ... (keep all existing CSS the same) */
+
+.archived-employee-actions {
+  padding: 0 1.5rem 1rem;
+  text-align: center;
+}
+
+.archived-delete-btn {
+  background-color: transparent;
+  color: var(--error);
+  border: 1px solid var(--error);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.archived-delete-btn:hover {
+  background-color: var(--error);
+  color: white;
+}
+
+/* ... (keep rest of the CSS the same) */

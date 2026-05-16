@@ -1,0 +1,1047 @@
+/* .timesheet-access-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.timesheet-container {
+  margin-left: 250px;
+  padding: 2rem;
+  flex-grow: 1;
+}
+
+.timesheet-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.timesheet-header h1 {
+  font-size: 2.2rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.timesheet-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+.header-icon {
+  color: #3498db;
+}
+
+.search-container {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-input input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.5rem;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.search-input input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 2px 15px rgba(52, 152, 219, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8c8d;
+}
+
+.timesheet-table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+
+.timesheet-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.timesheet-table thead {
+  background-color: #3498db;
+  color: white;
+}
+
+.timesheet-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timesheet-table th svg {
+  margin-right: 0.5rem;
+}
+
+.timesheet-table tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.timesheet-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.timesheet-table tbody tr:hover {
+  background-color: #f5f9ff;
+}
+
+.timesheet-table td {
+  padding: 1rem;
+  vertical-align: top;
+}
+
+.hours-cell {
+  font-weight: 600;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hours-label {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+  font-weight: normal;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-name {
+  flex: 1;
+  margin-right: 1rem;
+}
+
+.task-duration {
+  background-color: #e8f4fd;
+  color: #3498db;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-message {
+  color: #e74c3c;
+  text-align: center;
+  max-width: 500px;
+}
+
+.retry-button {
+  padding: 0.8rem 1.5rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.retry-button:hover {
+  background-color: #2980b9;
+}
+
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: #7f8c8d;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 992px) {
+  .timesheet-container {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+
+  .timesheet-header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .timesheet-table {
+    min-width: 600px;
+  }
+
+  .timesheet-table th,
+  .timesheet-table td {
+    padding: 0.8rem;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .task-duration {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 576px) {
+  .timesheet-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .timesheet-header p {
+    font-size: 1rem;
+  }
+
+  .search-input input {
+    padding-left: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .search-icon {
+    left: 0.8rem;
+    font-size: 0.9rem;
+  }
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.timesheet-access-page.sidebar-open {
+  padding-left: 250px;
+}
+
+.timesheet-container {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 85%;
+  margin-left: 240px;
+}
+
+/* Header Styles */
+.timesheet-header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header-content h1 {
+  font-size: 2rem;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-content p {
+  color: var(--gray-500);
+  font-size: 1rem;
+}
+
+.header-icon {
+  color: #3498db;
+}
+
+/* Search Container */
+.search-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-input {
+  position: relative;
+  width: 100%;
+}
+
+.search-input input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-input input:focus {
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 80%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+}
+
+.clear-search {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #95a5a6;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.25rem;
+}
+
+.clear-search:hover {
+  color: var(--error);
+}
+
+/* Loading and Error States */
+.loading-container,
+.error-container,
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.loading-spinner {
+  font-size: 2.5rem;
+  color: var(--primary-400);
+  margin-bottom: 1.5rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.error-container {
+  color: var(--error);
+}
+
+.error-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.retry-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-400);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: var(--primary-600);
+}
+
+.no-results-image {
+  max-width: 200px;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.no-results h3 {
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.no-results p {
+  color: var(--gray-500);
+  margin-bottom: 1.5rem;
+}
+
+.clear-search-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--gray-50);
+  border: none;
+  border-radius: 4px;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-search-button:hover {
+  background-color: var(--gray-200);
+}
+
+/* Summary Cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Table Container */
+.timesheet-content {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-header h3 {
+  color: var(--gray-800);
+  margin: 0;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.results-count {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+}
+
+/* Table Styles */
+.timesheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: none;
+}
+
+.timesheet-table thead {
+  background-color: var(--gray-50);
+}
+
+.timesheet-table th {
+  padding: 1rem;
+  text-align: left;
+  color: var(--gray-500);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timesheet-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.timesheet-table tr:last-child td {
+  border-bottom: none;
+}
+
+.timesheet-table tr:hover td {
+  background-color: var(--gray-100);
+}
+
+/* Table Cell Styles */
+.date-cell {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--primary-400);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.employee-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-name {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.employee-position {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.email-cell a {
+  color: var(--primary-400);
+  text-decoration: none;
+}
+
+.email-cell a:hover {
+  text-decoration: underline;
+}
+
+.hours-badge {
+  background-color: #e3f2fd;
+  color: var(--primary-500);
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hours-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.task-name {
+  color: var(--gray-800);
+  flex: 1;
+}
+
+.task-duration {
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+/* Mobile Cards */
+.timesheet-cards {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.timesheet-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timesheet-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--gray-50);
+  border-bottom: 1px solid #eee;
+}
+
+.card-header .date {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.card-header .hours {
+  background-color: #e3f2fd;
+  color: var(--primary-500);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.timesheet-card .employee-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.timesheet-card .avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.timesheet-card .details {
+  flex: 1;
+}
+
+.timesheet-card .name {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.timesheet-card .email {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+.timesheet-card .email a {
+  color: var(--primary-400);
+  text-decoration: none;
+}
+
+.timesheet-card .email a:hover {
+  text-decoration: underline;
+}
+
+.tasks-section {
+  margin-top: 1rem;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Responsive Styles */
+@media (min-width: 992px) {
+  .timesheet-table {
+    display: table;
+  }
+  
+  .timesheet-cards {
+    display: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .timesheet-access-page.sidebar-open {
+    padding-left: 0;
+  }
+  
+  .timesheet-table {
+    display: none;
+  }
+  
+  .timesheet-cards {
+    display: flex;
+  }
+  
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .timesheet-container {
+    padding: 1rem;
+  }
+  
+  .timesheet-header {
+    flex-direction: column;
+  }
+  
+  .search-container {
+    max-width: 100%;
+  }
+  
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .timesheet-card .task-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .timesheet-card .task-duration {
+    align-self: flex-end;
+  }
+}
+
+
+/* Update the table header styles */
+.timesheet-table thead {
+  background-color: var(--primary-400); /* Changed from #f8f9fa to your blue color */
+}
+
+.timesheet-table th {
+  padding: 1rem;
+  text-align: left;
+  color: white; /* Changed from #7f8c8d to white */
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* If you want the icons white too */
+.timesheet-table th svg {
+  color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Update these existing styles */
+.timesheet-access-page.sidebar-open {
+  padding-left: 250px;
+}
+
+.timesheet-container {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 85%;
+  margin-left: 240px;
+  transition: all 0.3s ease;
+}
+
+/* Add these new mobile-specific styles */
+@media (max-width: 991px) {
+  .timesheet-access-page.sidebar-open {
+    padding-left: 0;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .timesheet-container {
+    width: 100%;
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .timesheet-access-page.sidebar-open .timesheet-container {
+    transform: translateX(250px);
+  }
+
+  
+}
+
+@media (max-width: 768px) {
+  .timesheet-container {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input input {
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .timesheet-container {
+    padding: 0.75rem;
+  }
+
+  .header-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .search-container {
+    margin-top: 0.5rem;
+  }
+
+  .timesheet-card .employee-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timesheet-card .avatar {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Fix for mobile viewport */
+@viewport {
+  width: device-width;
+  zoom: 1.0;
+}
+
+/* Prevent horizontal scrolling */
+
+
+.description-text {
+  color: var(--gray-800);
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Filter Styles */
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.filter-group input,
+.react-datepicker-wrapper {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.apply-filters,
+.clear-filters {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.apply-filters {
+  background-color: var(--success);
+  color: white;
+}
+
+.apply-filters:hover {
+  background-color: #45a049;
+}
+
+.clear-filters {
+  background-color: var(--error);
+  color: white;
+}
+
+.clear-filters:hover {
+  background-color: var(--error);
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
+
+
+
+
+
+
+
+
+
+

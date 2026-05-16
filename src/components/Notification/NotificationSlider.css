@@ -1,0 +1,80 @@
+.notification-slider {
+  position: absolute; /* Changed from fixed to absolute */
+  top: 92px; /* Adjusted to position the slider from the top of its containing element */
+  right: -300px; /* Adjusted to hide the slider off-screen initially */
+  width: 250px;
+  height: 140%; /* Full height of its containing element */
+  background-color: white;
+  border-left: 2px solid var(--gray-200);
+  box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.notification-slider.visible {
+  right: 0; /* Slide in from the right when visible */
+}
+
+.notification-slider .close-btn,
+.notification-slider .cut-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  position: absolute;
+}
+
+.notification-slider .close-btn {
+  top: 10px;
+  right: 40px; /* Adjust position if needed */
+}
+
+.notification-slider .cut-btn {
+  top: -30px;
+  right: -110px; /* Adjust position if needed */
+  color: black;
+}
+
+.notification-slider h2 {
+  margin-top: 50px;
+  padding: 0 20px;
+  text-decoration: underline; /* Underline the header */
+}
+
+.notification-slider ul {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+}
+
+.notification-slider li {
+  position: relative; /* To position the close button */
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--gray-200); /* Add a border to separate notifications */
+}
+
+/* Decrease text size for notification content */
+.notification-slider p {
+  margin: 0; /* Remove default margin to fit close button properly */
+  font-size: 14px; /* Adjust the font size as needed */
+}
+
+/* Add spacing between notification content and created at timestamp */
+.notification-slider small {
+  display: block;
+  color: var(--gray-500);
+  margin-top: 5px; /* Add spacing above the timestamp */
+}
+
+/* Close button styles */
+.notification-slider .notification-close-btn {
+  background: none;
+  border: none;
+  font-size: 14px; /* Slightly smaller font size for the close button */
+  color: #888;
+  cursor: pointer; /* Change cursor to pointer for close button */
+  position: absolute;
+  left: 82px; /* Position the button at the end of the message */
+  top: -30px; /* Position the button above the message */
+}
+

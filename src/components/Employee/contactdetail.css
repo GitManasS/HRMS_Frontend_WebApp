@@ -1,0 +1,474 @@
+/* Main Container */
+.employee-contact-container {
+  padding: 2rem;
+  background-color: var(--gray-50);
+  min-height: 100vh;
+}
+
+/* Header */
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.employee-title {
+  color: var(--gray-800);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* .create-employee-detail-btn {
+ background-color: #4299e1;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;  
+  border-radius: 6px;
+  font-size: 0.85rem;      
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;             
+  transition: all 0.2s;
+  min-width: 120px;        
+  justify-content: center;
+} */
+
+.create-employee-btn:hover {
+  background-color: #3182ce;
+  transform: translateY(-1px);
+}
+
+/* Filter Controls */
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-group,
+.search-group {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 6px;
+  padding: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 250px;
+  border: 1px solid var(--gray-200);
+}
+
+.filter-icon,
+.search-icon {
+  color: var(--gray-500);
+  margin: 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filter-select,
+.search-input {
+  flex: 1;
+  border: none;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  outline: none;
+  background: transparent;
+}
+
+.filter-select {
+  cursor: pointer;
+}
+
+/* Table Styles */
+.employee-table-wrapper {
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  border: 1px solid var(--gray-200);
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.employee-table th {
+  background-color: var(--gray-100);
+  color: var(--gray-600);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.employee-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+.employee-table tr:last-child td {
+  border-bottom: none;
+}
+
+.employee-table tr:hover {
+  background-color: var(--gray-100);
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.employee-name {
+  font-weight: normal;
+  color: var(--gray-600);
+}
+
+.work-mode {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Action Buttons */
+.archive-btn {
+  background-color: #f56565;
+  color: white;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.archive-btn:hover {
+  background-color: #e53e3e;
+  transform: translateY(-1px);
+}
+
+/* Pagination */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pagination-btn {
+  background-color: white;
+  color: var(--primary-500);
+  border: 1px solid var(--gray-300);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 80px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #ebf8ff;
+  border-color: #194e79;
+  color: black;
+}
+
+.pagination-btn:disabled {
+  color: #a0aec0;
+  border-color: var(--gray-200);
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  margin: 0 0.5rem;
+}
+
+/* No Results */
+.no-results td {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-500);
+  font-style: italic;
+}
+
+/* Loading and Error States */
+.loading-spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary-400);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+  display: block;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-message {
+  color: var(--error);
+  background-color: #fff5f5;
+  padding: 0.75rem;
+  border-radius: 6px;
+  text-align: center;
+  margin: 2rem auto;
+  max-width: 500px;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .employee-contact-container {
+    padding: 1rem;
+  }
+
+  .employee-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .filter-group,
+  .search-group {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .employee-title {
+    font-size: 1.3rem;
+  }
+
+  .pagination-controls {
+    flex-wrap: wrap;
+  }
+}
+
+/* Main Container */
+.employee-contact-container {
+  padding: 2rem;
+  background-color: var(--gray-50);
+  min-height: 100vh;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: nowrap; /* Changed from wrap to nowrap */
+}
+
+.employee-title {
+  color: var(--gray-800);
+  font-size: 1.75rem; /* Slightly larger */
+  font-weight: 700; /* Bolder */
+  margin: 0;
+  white-space: nowrap; /* Prevent title from wrapping */
+  margin-right: 1rem; /* Space between title and button */
+}
+
+/* .create-employee-detail-btn {
+  background-color: #4299e1;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem; 
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  min-width: auto; 
+  white-space: nowrap; 
+  height: fit-content; 
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+} */
+
+.create-employee-detail-btn:hover {
+  /* Fixed class name (was .create-employee-btn) */
+  background-color: #3182ce;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Filter Controls - rest of your CSS remains the same */
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ... rest of your existing CSS ... */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .employee-contact-container {
+    padding: 1.25rem;
+  }
+
+  .employee-header {
+    flex-direction: row; /* Changed from column to row */
+    align-items: center; /* Center items vertically */
+    justify-content: space-between; /* Space between title and button */
+    margin-bottom: 1.5rem;
+  }
+
+  .employee-title {
+    font-size: 1.4rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0; /* Remove bottom margin */
+  }
+
+  .create-employee-detail-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* ... rest of your existing media queries ... */
+}
+
+@media (max-width: 480px) {
+  .employee-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .employee-title {
+    margin-bottom: 0.5rem;
+    margin-right: 0;
+  }
+
+  .create-employee-detail-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Update the employee-header styles */
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Update the button styles */
+.create-employee-detail-btn {
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap; /* Prevent text wrapping */
+  transition: background-color 0.3s;
+}
+
+.create-employee-detail-btn:hover {
+  background-color: #45a049;
+}
+
+.create-employee-detail-btn svg {
+  margin-right: 5px;
+}
+
+.create-employee-detail-btn {
+  background-color: var(--primary-500);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+  height: fit-content;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-left: auto; /* This will push the button to the right */
+  width: auto; /* Ensures the button only takes needed width */
+}
+
+.create-employee-detail-btn:hover {
+  background-color: #3182ce;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Pagination */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination-btn {
+  background-color: white;
+  color: var(--primary-500);
+  border: 1px solid var(--gray-300);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 70px; /* Reduced from 80px */
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #ebf8ff;
+  border-color: #194e79;
+  color: black;
+}
+
+.page-indicator {
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  margin: 0 0.5rem;
+  min-width: 100px; /* Added to prevent squeezing */
+  text-align: center;
+}

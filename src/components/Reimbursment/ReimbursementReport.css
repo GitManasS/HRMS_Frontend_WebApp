@@ -1,0 +1,60 @@
+.reimbursement-report-container {
+  padding: 20px;
+}
+
+.filter-section {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.report-table-container {
+  margin-top: 20px;
+}
+
+.expense-details-box {
+  background-color: var(--gray-50);
+  border-radius: 4px;
+}
+
+.total-row {
+  font-weight: bold;
+  background-color: var(--gray-50);
+}
+
+.total-row td {
+  border-top: 2px solid var(--gray-200);
+}
+
+
+
+
+.reimbursement-report-container {
+  padding: 20px;
+}
+
+.filter-section {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.report-table-container {
+  margin-top: 20px;
+}
+
+.expense-details-box {
+  background-color: var(--gray-50);
+  border-radius: 4px;
+}
+
+.total-row {
+  font-weight: bold;
+  background-color: var(--gray-50);
+}
+
+.total-row td {
+  border-top: 2px solid var(--gray-200);
+}
+
+.download-button-reimbursment{
+    width:120px;
+}

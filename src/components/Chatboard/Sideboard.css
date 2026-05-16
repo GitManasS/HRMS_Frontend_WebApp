@@ -1,0 +1,92 @@
+.sideboard-container {
+    padding: 20px;
+    background-color: var(--gray-50);
+    border-right: 1px solid var(--gray-200);
+    width: 210px;
+    height: 100vh;
+  }
+  
+  .dropdown {
+    margin-bottom: 10px;
+  }
+  
+  .dropdown-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .arrow {
+    transition: transform 0.3s;
+  }
+  
+  .arrow.up {
+    transform: rotate(180deg);
+  }
+  
+  .arrow.down {
+    transform: rotate(0deg);
+  }
+  
+  .dropdown-content {
+    padding-left: 10px;
+    font-size: 16px;
+    display: block;
+  }
+  
+  .chat-item {
+    padding: 8px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .chat-item:hover {
+    background-color: var(--gray-200);
+  }
+  
+
+  .chat-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .chat-item img.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+  }
+  
+  .chat-item span {
+    font-size: 16px;
+  }
+   
+
+
+/* Style for the back button */
+.back-button {
+  background-color: var(--primary-500); /* Brand blue background */
+  color: white; /* White text */
+  border: none; /* No borders */
+  padding: 5px 10px; /* Add padding */
+  text-align: center; /* Center text */
+  font-size: 16px; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  margin-bottom: 20px; /* Space below the button */
+  border-radius: 5px; /* Rounded corners */
+  margin-left: 10px;
+}
+
+.back-button:hover {
+  background-color: var(--primary-700); /* Darker blue on hover */
+}
+
+.back-arrow {
+  margin-right: 8px; /* Space between arrow and text */
+}

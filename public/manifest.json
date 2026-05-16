@@ -1,0 +1,23 @@
+{
+  "short_name": "InfyU HRMS",
+  "name": "InfyU HRMS Portal",
+  "description": "HR management, payroll, attendance, and employee self-service portal",
+  "icons": [
+    { "src": "favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" },
+    { "src": "logo192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "logo512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1E40AF",
+  "background_color": "#F8FAFC",
+  "categories": ["business", "productivity"],
+  "shortcuts": [
+    { "name": "Check In", "short_name": "Check In", "url": "/AttendancePortal", "icons": [{ "src": "logo192.png", "sizes": "192x192" }] },
+    { "name": "Apply Leave", "short_name": "Leave", "url": "/ApplyForLeave", "icons": [{ "src": "logo192.png", "sizes": "192x192" }] },
+    { "name": "My Payslips", "short_name": "Payslips", "url": "/payroll/my-payslips", "icons": [{ "src": "logo192.png", "sizes": "192x192" }] },
+    { "name": "Help Desk", "short_name": "Help", "url": "/helpdesk", "icons": [{ "src": "logo192.png", "sizes": "192x192" }] }
+  ]
+}

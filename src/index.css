@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* MG Works palette */
+  --tai-primary: #6C50BF;
+  --tai-primary-rgb: 108, 80, 191;
+  --tai-primary-dark: #492ba3;
+  --tai-primary-light: #BABDFD;
+  --tai-primary-lighter: #EDE8FA;
+
+  --tai-success: #39c645;
+  --tai-danger: #ff1f35;
+  --tai-warning: #f9bc06;
+  --tai-info: #4178E5;
+
+  --tai-pink: #F4EDFA;
+  --tai-green: #EDFAF2;
+  --tai-blue: #EDF3FA;
+  --tai-orange: #FAEDED;
+  --tai-gray: #F9F9FA;
+
+  --tai-body-bg: #FFFFFF;
+  --tai-card-bg: #F7F7F8;
+  --tai-border: #eeeeee;
+  --tai-text: #111111;
+  --tai-text-muted: rgba(0, 0, 0, 0.5);
+
+  --tai-radius: 12px;
+  --tai-radius-lg: 16px;
+  --tai-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --tai-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --tai-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* MG Works — light mode (default) */
+  --mg-bg: #eef1f9;
+  --mg-bg-subtle: #e4e9f4;
+  --mg-surface: #ffffff;
+  --mg-surface-muted: #f8fafc;
+  --mg-elevated: #ffffff;
+  --mg-subtle: #f1f5f9;
+  --mg-subtle-hover: #e8edf5;
+  --mg-border: #d8dee9;
+  --mg-border-strong: #c5cedd;
+  --mg-text: #0f172a;
+  --mg-muted: #475569;
+  --mg-accent: #6d28d9;
+  --mg-accent-bright: #7c3aed;
+  --mg-accent-soft: #ede9fe;
+  --mg-cyan: #0e7490;
+  --mg-cyan-soft: #cffafe;
+  --mg-glass-blur: 16px;
+  --mg-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
+  --mg-shadow-glow: 0 0 0 1px rgba(109, 40, 217, 0.08), 0 12px 32px rgba(109, 40, 217, 0.12);
+}
+
+html.dark {
+  --tai-body-bg: #000000;
+  --tai-card-bg: #121212;
+  --tai-border: #262626;
+  --tai-text: #ffffff;
+  --tai-text-muted: rgba(255, 255, 255, 0.5);
+
+  /* MG Works — dark mode */
+  --mg-bg: #06060b;
+  --mg-bg-subtle: #0c0c14;
+  --mg-surface: rgba(18, 18, 28, 0.92);
+  --mg-surface-muted: #12121c;
+  --mg-elevated: #1a1a28;
+  --mg-subtle: rgba(255, 255, 255, 0.06);
+  --mg-subtle-hover: rgba(255, 255, 255, 0.1);
+  --mg-border: rgba(255, 255, 255, 0.1);
+  --mg-border-strong: rgba(255, 255, 255, 0.16);
+  --mg-text: #e8e8f0;
+  --mg-muted: #94a3b8;
+  --mg-accent: #a78bfa;
+  --mg-accent-bright: #c4b5fd;
+  --mg-accent-soft: rgba(139, 92, 246, 0.18);
+  --mg-cyan: #22d3ee;
+  --mg-cyan-soft: rgba(34, 211, 238, 0.15);
+  --mg-glass-blur: 20px;
+  --mg-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --mg-shadow-glow: 0 0 40px rgba(139, 92, 246, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+  font-family: 'DM Sans', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mg-text);
+  background-color: var(--mg-bg);
+  margin: 0;
+}
+
+#root {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(109, 40, 217, 0.25);
+  border-radius: 3px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.35);
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(109, 40, 217, 0.45); }
+
+::selection {
+  background-color: var(--mg-accent-soft);
+  color: var(--mg-accent);
+}
+
+.tai-card {
+  background: var(--tai-card-bg);
+  border: 1px solid var(--tai-border);
+  border-radius: var(--tai-radius-lg);
+  transition: var(--tai-transition);
+}
+
+.tai-card-accent {
+  border-bottom-width: 5px !important;
+  border-bottom-style: solid !important;
+}
+
+.tai-gradient-primary {
+  background: linear-gradient(135deg, #6C50BF 0%, #492ba3 100%);
+}
+
+.tai-gradient-success {
+  background: linear-gradient(135deg, #39c645 0%, #1a7f27 100%);
+}
+
+.tai-gradient-warning {
+  background: linear-gradient(135deg, #f9bc06 0%, #b88600 100%);
+}
+
+.tai-gradient-danger {
+  background: linear-gradient(135deg, #ff1f35 0%, #b30010 100%);
+}
+
+.tai-gradient-blue {
+  background: linear-gradient(135deg, #4178E5 0%, #2758ba 100%);
+}
+
+.tai-gradient-cyan {
+  background: linear-gradient(135deg, #53bdb1 0%, #2fa294 100%);
+}
+
+.tai-gradient-pink {
+  background: linear-gradient(135deg, #ED7AA0 0%, #d06287 100%);
+}
+
+.tai-soft-primary { background: var(--tai-primary-lighter); color: var(--tai-primary); }
+.tai-soft-success { background: var(--tai-green); color: #1a7f27; }
+.tai-soft-danger  { background: var(--tai-orange); color: #b30010; }
+.tai-soft-warning { background: #FFF4D6; color: #8a6600; }
+.tai-soft-info    { background: var(--tai-blue); color: #1e4ea8; }
+.tai-soft-pink    { background: var(--tai-pink); color: #8a3fb5; }
+
+@layer components {
+  .mg-glass {
+    background: var(--mg-surface);
+    backdrop-filter: blur(var(--mg-glass-blur));
+    -webkit-backdrop-filter: blur(var(--mg-glass-blur));
+    border: 1px solid var(--mg-border);
+    box-shadow: var(--mg-shadow-card);
+  }
+
+  .mg-page {
+    @apply min-h-full font-sans text-[var(--mg-text)];
+    background-color: var(--mg-bg);
+    background-image: radial-gradient(ellipse 85% 55% at 10% -5%, rgba(124, 58, 237, 0.14), transparent),
+      radial-gradient(ellipse 70% 45% at 95% 0%, rgba(14, 165, 233, 0.1), transparent),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(99, 102, 241, 0.06), transparent);
+  }
+
+  html.dark .mg-page {
+    background-image: radial-gradient(ellipse 80% 50% at 20% -10%, rgba(139, 92, 246, 0.22), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34, 211, 238, 0.1), transparent),
+      radial-gradient(ellipse 50% 30% at 50% 100%, rgba(59, 130, 246, 0.06), transparent);
+  }
+
+  .mg-gradient-text {
+    @apply bg-gradient-to-r from-violet-700 via-purple-600 to-cyan-700 bg-clip-text text-transparent;
+  }
+
+  html.dark .mg-gradient-text {
+    @apply from-violet-400 via-purple-300 to-cyan-400;
+  }
+
+  .mg-focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mg-bg)];
+  }
+
+  html.dark .mg-focus-ring {
+    @apply focus-visible:ring-violet-400/50;
+  }
+
+  .mg-subtle-panel {
+    background: var(--mg-subtle);
+    border: 1px solid var(--mg-border);
+  }
+
+  .mg-table-row {
+    @apply border-b border-[var(--mg-border)] transition-colors;
+  }
+
+  .mg-table-row:hover {
+    background: var(--mg-subtle-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

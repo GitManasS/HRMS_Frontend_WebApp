@@ -1,0 +1,408 @@
+/* Main Layout */
+.holidays-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+.holidays-container {
+  margin-left: 300px;
+  padding: 2rem;
+  flex-grow: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: calc(100% - 650px);
+  margin-right: 200px;
+}
+
+/* .holidays-header {
+  margin-bottom: 3rem;
+} */
+
+.header-content {
+  text-align: center;
+  margin-bottom: 2rem;
+  margin-top:40px;
+}
+
+.holidays-header h1 {
+  font-size: 2.5rem;
+  color: var(--gray-800);
+  /* margin-bottom: 0.5rem; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.holidays-header p {
+  color: #e6f7f8;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-icon {
+  color: var(--primary-400);
+}
+
+/* Next Holiday Banner */
+.next-holiday-banner {
+  background: linear-gradient(135deg, var(--primary-400), var(--gray-800));
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.next-holiday-banner:hover {
+  transform: translateY(-3px);
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.banner-icon {
+  font-size: 1.8rem;
+  color: #f1c40f;
+}
+
+.banner-content h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.banner-content p {
+  margin: 0.3rem 0 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.banner-arrow {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+/* Holidays Timeline */
+.holidays-timeline {
+  position: relative;
+  padding: 0 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.holidays-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 30px;
+  width: 2px;
+  background: var(--gray-200);
+  z-index: 1;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 70px;
+  margin-bottom: 2rem;
+  z-index: 2;
+}
+
+.timeline-date {
+  position: absolute;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--primary-400);
+}
+
+.timeline-item.highlighted .timeline-date {
+  border-color: var(--error);
+  background: #fff0f0;
+}
+
+.timeline-item.past .timeline-date {
+  border-color: #bdc3c7;
+  background: var(--gray-50);
+}
+
+.month {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.day {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.timeline-item.highlighted .day {
+  color: var(--error);
+}
+
+.timeline-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-item.highlighted .timeline-content {
+  border-left: 4px solid var(--error);
+  background: linear-gradient(135deg, #fff9f9 0%, #ffffff 100%);
+}
+
+.timeline-item.past .timeline-content {
+  opacity: 0.9;
+  background: var(--gray-50);
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.content-header h3 {
+  margin: 0;
+  color: var(--gray-800);
+  font-size: 1.2rem;
+}
+
+.status-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-item.highlighted .status-badge {
+  background-color: #fff0f0;
+  color: var(--error);
+}
+
+.timeline-item.past .status-badge {
+  background-color: var(--gray-50);
+  color: var(--gray-500);
+}
+
+.content-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+
+.weekday svg {
+  color: var(--primary-400);
+}
+
+.description {
+  margin: 0;
+  color: #34495e;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Loading and Error States */
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid var(--primary-400);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-icon {
+  font-size: 3rem;
+  color: var(--error);
+  margin-bottom: 1rem;
+}
+
+.error-container h3 {
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.error-container p {
+  color: var(--gray-500);
+  max-width: 500px;
+}
+
+.retry-button {
+  padding: 0.8rem 1.8rem;
+  background-color: var(--primary-400);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.retry-button:hover {
+  background-color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .holidays-container {
+    width: calc(100% - 60px);
+    margin-left: 60px;
+    padding: 1.5rem;
+  }
+
+  .holidays-header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .holidays-container {
+    width: 100%;
+    margin-left: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .holidays-timeline::before {
+    left: 25px;
+  }
+
+  .timeline-item {
+    padding-left: 60px;
+  }
+
+  .timeline-date {
+    width: 50px;
+    height: 50px;
+  }
+
+  .day {
+    font-size: 1.3rem;
+  }
+
+  .timeline-content {
+    padding: 1.2rem;
+  }
+
+  .next-holiday-banner {
+    padding: 1rem;
+  }
+
+  .banner-content h3 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .holidays-header h1 {
+    font-size: 1.8rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .holidays-header p {
+    font-size: 1rem;
+  }
+
+  .timeline-item {
+    padding-left: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-date {
+    width: 40px;
+    height: 40px;
+  }
+
+  .month {
+    font-size: 0.7rem;
+  }
+
+  .day {
+    font-size: 1.1rem;
+  }
+
+  .content-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .status-badge {
+    margin-top: 0.3rem;
+  }
+
+  .next-holiday-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .banner-arrow {
+    display: none;
+  }
+}
