@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { io } from "socket.io-client";
+import { socketServerUrl } from "../api/config";
 import { toast } from "react-toastify";
 import api, { getToken } from "../api/client";
 import { endpoints } from "../api/endpoints";
@@ -67,7 +68,7 @@ export function NotificationProvider({ children }) {
       return;
     }
     const token = getToken();
-    const socket = io({
+    const socket = io(socketServerUrl(), {
       auth: { token },
       query: { token },
       transports: ["websocket", "polling"],

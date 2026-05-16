@@ -275,6 +275,7 @@ import { jwtDecode } from "jwt-decode";
 import Navbar from "../common/Navbar";
 import Footer from "../common/Footer";
 import io from "socket.io-client";
+import { socketServerUrl } from "../../api/config";
 import TextField from '@mui/material/TextField';
 import Sideboard from "./Sideboard";
 import CreateGroupModal from "../common/GroupModal";
@@ -308,7 +309,7 @@ const GroupChatBoard = () => {
 
   // Initialize Socket
   useEffect(() => {
-    const socketInstance = io();
+    const socketInstance = io(socketServerUrl());
     setSocket(socketInstance);
 
     socketInstance.on("newGroupMessage", (messageData) => {

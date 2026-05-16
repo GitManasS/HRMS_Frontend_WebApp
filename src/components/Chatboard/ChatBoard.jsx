@@ -474,6 +474,7 @@ import TextField from "@mui/material/TextField";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 
 import io from "socket.io-client";
+import { socketServerUrl } from "../../api/config";
 import Sideboard from "./Sideboard";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -515,7 +516,7 @@ const ChatBoard = () => {
   const reactQuillRef = useRef(null);
 
   useEffect(() => {
-    const socketInstance = io();
+    const socketInstance = io(socketServerUrl());
     setSocket(socketInstance);
 
     socketInstance.on("newMessage", (messageData) => {

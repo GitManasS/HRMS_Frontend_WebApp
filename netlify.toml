@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+# Legacy screens still call fetch("/api/...") — proxy to Render on Netlify.
+[[redirects]]
+  from = "/api/*"
+  to = "https://hrms-backend-webapp.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/socket.io/*"
+  to = "https://hrms-backend-webapp.onrender.com/socket.io/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

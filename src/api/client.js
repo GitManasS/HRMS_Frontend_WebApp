@@ -1,5 +1,6 @@
 import axios from "axios";
 import { toast } from "react-toastify";
+import { API_BASE_URL } from "./config";
 
 const TOKEN_KEY = "token";
 const REFRESH_KEY = "refreshToken";
@@ -30,7 +31,7 @@ export function clearAuth() {
 }
 
 const api = axios.create({
-  baseURL: "",
+  baseURL: API_BASE_URL,
   timeout: 30000,
   headers: { "Content-Type": "application/json" },
 });
@@ -48,7 +49,7 @@ async function refreshAccessToken() {
   const refreshToken = getRefreshToken();
   if (!refreshToken) throw new Error("No refresh token");
   refreshPromise = axios
-    .post("/api/auth/refresh", { refreshToken })
+    .post(`${API_BASE_URL}/api/auth/refresh`, { refreshToken })
     .then((res) => {
       const newToken = res.data.token;
       if (newToken) sessionStorage.setItem(TOKEN_KEY, newToken);
