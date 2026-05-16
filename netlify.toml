@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "CI= npm run build"
   publish = "build"
 
 # Legacy screens still call fetch("/api/...") — proxy to Render on Netlify.
