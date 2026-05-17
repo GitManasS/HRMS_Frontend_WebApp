@@ -33,9 +33,9 @@ module.exports = {
       },
       backgroundImage: {
         "mg-mesh":
-          "radial-gradient(ellipse 80% 50% at 20% -10%, rgba(139,92,246,0.25), transparent), radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34,211,238,0.12), transparent), radial-gradient(ellipse 50% 30% at 50% 100%, rgba(59,130,246,0.08), transparent)",
+          "radial-gradient(ellipse 80% 50% at 20% -10%, rgba(224,122,74,0.15), transparent), radial-gradient(ellipse 60% 40% at 90% 10%, rgba(61,155,122,0.1), transparent)",
         "mg-mesh-light":
-          "radial-gradient(ellipse 85% 55% at 10% -5%, rgba(124,58,237,0.16), transparent), radial-gradient(ellipse 70% 45% at 95% 0%, rgba(14,165,233,0.12), transparent), radial-gradient(ellipse 55% 35% at 50% 100%, rgba(99,102,241,0.07), transparent)",
+          "radial-gradient(ellipse 85% 55% at 10% -5%, rgba(196,92,38,0.1), transparent), radial-gradient(ellipse 70% 45% at 95% 0%, rgba(26,77,62,0.08), transparent)",
       },
       boxShadow: {
         glass: "var(--mg-shadow-card)",

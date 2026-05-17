@@ -3,24 +3,27 @@ import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 
 const ThemeModeContext = createContext({ mode: "light", toggle: () => {} });
 
-// MG Works design tokens
+// MG Works — stone / copper / forest (matches public + app shell)
 const TOKENS = {
-  primary: "#6C50BF",          // indigo / violet
-  primaryRgb: "108, 80, 191",
-  primaryDark: "#492ba3",
-  primaryLight: "#BABDFD",
-  primaryLighter: "#EDE8FA",    // subtle bg
+  primary: "#c45c26",
+  primaryRgb: "196, 92, 38",
+  primaryDark: "#9a4518",
+  primaryLight: "#f09068",
+  primaryLighter: "#f4e4d8",
 
-  success: "#39c645",
-  danger: "#ff1f35",
-  warning: "#f9bc06",
-  info: "#4178E5",
+  secondary: "#1a4d3e",
+  secondaryLight: "#d8ebe4",
 
-  lightPink: "#F4EDFA",
-  lightGreen: "#EDFAF2",
-  lightBlue: "#EDF3FA",
-  lightOrange: "#FAEDED",
-  lightGray: "#F9F9FA",
+  success: "#1a7f27",
+  danger: "#9f1239",
+  warning: "#8a6600",
+  info: "#1e4ea8",
+
+  lightPink: "#f4e4d8",
+  lightGreen: "#d8ebe4",
+  lightBlue: "#e8f0fa",
+  lightOrange: "#fce8ef",
+  lightGray: "#f5f2eb",
 };
 
 function buildTheme(mode) {
@@ -35,10 +38,10 @@ function buildTheme(mode) {
         error: { main: TOKENS.danger, contrastText: "#FFFFFF" },
         warning: { main: TOKENS.warning, contrastText: "#000000" },
         info: { main: TOKENS.info, contrastText: "#FFFFFF" },
-        background: { default: "#000000", paper: "#121212" },
-        text: { primary: "#FFFFFF", secondary: "rgba(255,255,255,0.7)", disabled: "rgba(255,255,255,0.4)" },
-        divider: "rgba(255,255,255,0.12)",
-        action: { hover: "rgba(108, 80, 191, 0.12)", selected: "rgba(108, 80, 191, 0.20)" },
+        background: { default: "#0e0d0b", paper: "#1c1a17" },
+        text: { primary: "#f3f0e8", secondary: "rgba(243, 240, 232, 0.72)", disabled: "rgba(243, 240, 232, 0.4)" },
+        divider: "rgba(255,255,255,0.08)",
+        action: { hover: "rgba(224, 122, 74, 0.12)", selected: "rgba(224, 122, 74, 0.2)" },
       }
     : {
         mode: "light",
@@ -48,14 +51,14 @@ function buildTheme(mode) {
         error: { main: TOKENS.danger, contrastText: "#FFFFFF" },
         warning: { main: TOKENS.warning, contrastText: "#000000" },
         info: { main: TOKENS.info, contrastText: "#FFFFFF" },
-        background: { default: "#FFFFFF", paper: "#F7F7F8" },
+        background: { default: "#f3f0e8", paper: "#faf8f4" },
         // Secondary text was rgba(0,0,0,0.6) ≈ #999 which computed to 2.65:1
         // against our F7F7F8 paper bg — below WCAG AA 4.5 for body text. Bump
         // to 0.72 opacity (≈ #474747) so captions stay readable on all
         // card/paper backgrounds.
-        text: { primary: "#111111", secondary: "rgba(0,0,0,0.72)", disabled: "rgba(0,0,0,0.38)" },
-        divider: "#eeeeee",
-        action: { hover: "rgba(108, 80, 191, 0.06)", selected: "rgba(108, 80, 191, 0.12)" },
+        text: { primary: "#141210", secondary: "rgba(20, 18, 16, 0.72)", disabled: "rgba(20, 18, 16, 0.38)" },
+        divider: "rgba(20, 18, 16, 0.1)",
+        action: { hover: "rgba(196, 92, 38, 0.08)", selected: "rgba(196, 92, 38, 0.14)" },
       };
 
   const accent = {
@@ -71,7 +74,7 @@ function buildTheme(mode) {
     accent,
     shape: { borderRadius: 12 },
     typography: {
-      fontFamily: '"Raleway", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+      fontFamily: '"DM Sans", "Syne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       fontSize: 14,
       h1: { fontWeight: 700, fontSize: "2.25rem", lineHeight: 1.2 },
       h2: { fontWeight: 700, fontSize: "1.875rem", lineHeight: 1.3 },
@@ -134,9 +137,9 @@ function buildTheme(mode) {
         styleOverrides: {
           root: {
             borderRadius: 16,
-            backgroundColor: isDark ? "#121212" : "#F7F7F8",
+            backgroundColor: isDark ? "#1c1a17" : "#faf8f4",
             backgroundImage: "none",
-            border: isDark ? "1px solid #262626" : "1px solid #eeeeee",
+            border: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(20,18,16,0.1)",
             transition: "all 0.25s ease",
           },
         },
@@ -156,8 +159,8 @@ function buildTheme(mode) {
         defaultProps: { elevation: 0 },
         styleOverrides: {
           root: {
-            backgroundColor: isDark ? "#000000" : "#FFFFFF",
-            borderBottom: isDark ? "1px solid #262626" : "1px solid #eeeeee",
+            backgroundColor: isDark ? "#1c1a17" : "#faf8f4",
+            borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(20,18,16,0.1)",
             backgroundImage: "none",
           },
         },
@@ -174,11 +177,11 @@ function buildTheme(mode) {
       MuiTableCell: {
         styleOverrides: {
           root: {
-            borderBottom: isDark ? "1px solid #262626" : "1px solid #eeeeee",
+            borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(20,18,16,0.1)",
           },
           head: {
             fontWeight: 700,
-            backgroundColor: isDark ? "#121212" : "#F7F7F8",
+            backgroundColor: isDark ? "#24211d" : "#f5f2eb",
             color: isDark ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.7)",
             textTransform: "uppercase",
             fontSize: "0.72rem",
@@ -207,9 +210,9 @@ function buildTheme(mode) {
         styleOverrides: {
           root: {
             borderRadius: 10,
-            backgroundColor: isDark ? "#121212" : "#FFFFFF",
-            "& fieldset": { borderColor: isDark ? "#262626" : "#eeeeee" },
-            "&:hover fieldset": { borderColor: isDark ? "#404040" : "#cccccc" },
+            backgroundColor: isDark ? "#1c1a17" : "#ffffff",
+            "& fieldset": { borderColor: isDark ? "rgba(255,255,255,0.12)" : "rgba(20,18,16,0.12)" },
+            "&:hover fieldset": { borderColor: isDark ? "rgba(255,255,255,0.2)" : "rgba(20,18,16,0.22)" },
             "&.Mui-focused fieldset": { borderColor: TOKENS.primary, borderWidth: 2 },
           },
         },

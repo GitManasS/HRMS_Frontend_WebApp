@@ -34,16 +34,18 @@ export default function MGWorksAssistant() {
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mg-focus-ring fixed bottom-6 right-6 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 text-white shadow-glow hover:opacity-95"
-        title="Open MG Works assistant"
-        aria-label="Open assistant"
-      >
-        <HiSparkles className="h-7 w-7" />
-      </button>
+    <div className="mg-app-fab" aria-live="polite">
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mg-focus-ring flex h-14 w-14 items-center justify-center rounded-full bg-mg-accent text-white shadow-glow hover:brightness-105"
+          title="Open MG Works assistant"
+          aria-label="Open assistant"
+        >
+          <HiSparkles className="h-7 w-7" />
+        </button>
+      ) : null}
 
       <AnimatePresence>
         {open ? (
@@ -51,7 +53,7 @@ export default function MGWorksAssistant() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm"
+            className="mg-app-assistant-backdrop bg-black/40 backdrop-blur-sm"
             aria-hidden={!open}
             onClick={() => setOpen(false)}
           >
@@ -60,7 +62,7 @@ export default function MGWorksAssistant() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ type: "spring", damping: 26, stiffness: 320 }}
-              className="absolute bottom-6 right-6 w-[min(100vw-2rem,400px)]"
+              className="mg-app-assistant-panel"
               onClick={(ev) => ev.stopPropagation()}
               role="dialog"
               aria-label="MG Works assistant"
@@ -86,7 +88,7 @@ export default function MGWorksAssistant() {
                       key={msg.id}
                       className={
                         msg.role === "user"
-                          ? "ml-6 rounded-xl rounded-br-sm bg-violet-600/30 px-3 py-2 text-sm text-mg-text"
+                          ? "ml-6 rounded-xl rounded-br-sm bg-mg-accent-soft px-3 py-2 text-sm text-mg-text"
                           : "mr-6 rounded-xl rounded-bl-sm bg-mg-surface/80 px-3 py-2 text-sm text-mg-muted"
                       }
                     >
@@ -105,7 +107,7 @@ export default function MGWorksAssistant() {
                     />
                     <button
                       type="submit"
-                      className="mg-focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white"
+                      className="mg-focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mg-accent text-white"
                       aria-label="Send"
                     >
                       <HiPaperAirplane className="h-4 w-4" />
@@ -117,6 +119,6 @@ export default function MGWorksAssistant() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

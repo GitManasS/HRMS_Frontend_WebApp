@@ -17,6 +17,7 @@ import {
   HiUserGroup,
   HiUserCircle,
   HiSquare3Stack3D,
+  HiXMark,
 } from "react-icons/hi2";
 import { cn } from "../../lib/cn";
 import { useAuth } from "../../../context/AuthContext";
@@ -70,7 +71,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-function NavItem({ to, label, icon: Icon }) {
+function NavItem({ to, label, icon: Icon, onNavigate }) {
   const location = useLocation();
   const wantsOrgTab = to.includes("tab=org");
   const basePath = to.split("?")[0];
@@ -83,20 +84,16 @@ function NavItem({ to, label, icon: Icon }) {
     <NavLink
       to={to}
       end={!wantsOrgTab}
-      className={cn(
-        "mg-focus-ring flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
-        active
-          ? "bg-violet-600 text-white shadow-md shadow-violet-600/25 dark:bg-violet-500/25 dark:text-white dark:shadow-inner"
-          : "text-mg-muted hover:bg-mg-subtle-hover hover:text-mg-text"
-      )}
+      onClick={onNavigate}
+      className={cn("mg-nav-item mg-focus-ring", active && "mg-nav-item--active")}
     >
-      <Icon className="h-5 w-5 shrink-0 opacity-80" />
-      {label}
+      <Icon className="mg-nav-item__icon" aria-hidden />
+      <span className="truncate">{label}</span>
     </NavLink>
   );
 }
 
-function NavSection({ section, hasRole }) {
+function NavSection({ section, hasRole, onNavigate }) {
   const items = section.items.filter(
     (item) => !item.roles || item.roles.some((r) => hasRole(r))
   );
@@ -104,45 +101,50 @@ function NavSection({ section, hasRole }) {
 
   return (
     <div>
-      <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-mg-muted">
-        {section.title}
-      </p>
+      <p className="mg-sidebar__section-label">{section.title}</p>
       <div className="flex flex-col gap-0.5">
         {items.map((item) => (
-          <NavItem key={`${item.to}-${item.label}`} {...item} />
+          <NavItem key={`${item.to}-${item.label}`} {...item} onNavigate={onNavigate} />
         ))}
       </div>
     </div>
   );
 }
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose }) {
   const { hasRole } = useAuth();
   const visibleSections = NAV_SECTIONS.filter(
     (s) => !s.roles || s.roles.some((r) => hasRole(r))
   );
+  const onNavigate = () => onClose?.();
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r border-mg-border bg-mg-surface shadow-card-light dark:shadow-none">
-      <div className="flex items-center gap-3 border-b border-mg-border bg-mg-surface-muted/80 px-5 py-5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 font-display text-sm font-extrabold text-white shadow-glow">
-          MG
+    <aside
+      className={cn("mg-sidebar", open && "mg-sidebar--open")}
+      aria-label="Main navigation"
+    >
+      <div className="mg-sidebar__head">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="mg-sidebar__mark">MG</span>
+          <div className="min-w-0">
+            <p className="truncate font-display text-base font-bold leading-tight">MG Works</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-mg-muted">Workspace</p>
+          </div>
         </div>
-        <div>
-          <p className="font-display text-base font-bold leading-tight text-mg-text">MG Works</p>
-          <p className="text-xs font-semibold uppercase tracking-wider text-mg-muted">HRMS</p>
-        </div>
+        <button type="button" className="mg-sidebar__close mg-focus-ring" onClick={onClose} aria-label="Close menu">
+          <HiXMark className="h-5 w-5" />
+        </button>
       </div>
-      <nav className="flex flex-1 flex-col gap-3 overflow-y-auto p-3">
+
+      <nav className="mg-sidebar__nav">
         {visibleSections.map((section) => (
-          <NavSection key={section.title} section={section} hasRole={hasRole} />
+          <NavSection key={section.title} section={section} hasRole={hasRole} onNavigate={onNavigate} />
         ))}
       </nav>
-      <div className="border-t border-mg-border bg-mg-surface-muted/50 px-5 py-4">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-mg-muted">Workspace</p>
-        <p className="mt-1 text-xs leading-snug text-mg-muted">
-          Crafted by <span className="mg-gradient-text font-semibold">Manas Gupta</span>
-        </p>
+
+      <div className="mg-sidebar__foot">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-mg-muted">Built by</p>
+        <p className="mt-0.5 text-sm font-semibold text-mg-text">Manas Gupta</p>
       </div>
     </aside>
   );

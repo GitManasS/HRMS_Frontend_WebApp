@@ -8,8 +8,9 @@ export default function SectionCard({ title, subtitle, actions, children, paddin
     <Card
       elevation={0}
       sx={{
-        bgcolor: isDark ? "#121212" : "#F7F7F8",
-        border: isDark ? "1px solid #262626" : "1px solid #eeeeee",
+        bgcolor: "background.paper",
+        border: 1,
+        borderColor: "divider",
         borderRadius: 4,
         ...(accent ? { borderBottom: `5px solid ${accent}` } : {}),
         transition: "all 0.2s ease",

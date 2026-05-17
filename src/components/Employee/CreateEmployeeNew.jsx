@@ -50,15 +50,11 @@ export default function CreateEmployeeNew() {
     if (step === 0) return form.name && form.email && form.contactNumber;
     if (step === 1) return form.role && form.manager && form.department;
     if (step === 2) return form.offeredSalary && form.dateOfJoining;
-    if (step === 3) return files.panCard && files.aadharCard;
+    if (step === 3) return true;
     return false;
   };
 
   const submit = async () => {
-    if (!files.panCard || !files.aadharCard) {
-      toast.error("PAN Card and Aadhar Card are mandatory");
-      return;
-    }
     setLoading(true);
     try {
       const payload = new FormData();
@@ -139,10 +135,10 @@ export default function CreateEmployeeNew() {
     return (
       <Stack spacing={2}>
         <Alert severity="info">
-          Upload mandatory identity documents before creating employee.
+          Documents are optional. Upload now or add them later from the employee profile.
         </Alert>
-        {fileRow("panCard", "PAN Card", true)}
-        {fileRow("aadharCard", "Aadhar Card", true)}
+        {fileRow("panCard", "PAN Card")}
+        {fileRow("aadharCard", "Aadhar Card")}
         {fileRow("profilePicture", "Profile Picture", false, ".jpg,.jpeg,.png")}
         {fileRow("latestDegree", "Latest Degree")}
         {fileRow("drivingLicense", "Driving License")}

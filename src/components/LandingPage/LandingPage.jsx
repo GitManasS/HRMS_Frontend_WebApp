@@ -1,321 +1,293 @@
 import React from "react";
-import { Box, Button, Container, Grid, Stack, Typography, Chip, Card } from "@mui/material";
-import { Link, useNavigate } from "react-router-dom";
-import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
-import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
-import BeachAccessOutlinedIcon from "@mui/icons-material/BeachAccessOutlined";
-import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
-import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
-import AutoModeOutlinedIcon from "@mui/icons-material/AutoModeOutlined";
-import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import BoltIcon from "@mui/icons-material/Bolt";
+import "./LandingPage.css";
 
-const FEATURES = [
-  { icon: <PeopleAltOutlinedIcon />, title: "Employee Management", desc: "Directory, onboarding, offboarding, org chart.", bg: "#EDE8FA", color: "#6C50BF" },
-  { icon: <BeachAccessOutlinedIcon />, title: "Leave & Attendance", desc: "Geo-fence check-in, shift config, team calendar.", bg: "#EDF3FA", color: "#4178E5" },
-  { icon: <PaymentsOutlinedIcon />, title: "Payroll & Compliance", desc: "PF/ESI/TDS, Form 16, state-wise PT, ECR exports.", bg: "#EDFAF2", color: "#1a7f27" },
-  { icon: <AssessmentOutlinedIcon />, title: "Performance & Goals", desc: "Cascading OKRs, 360° reviews, 9-box grid, PIP.", bg: "#FAEDED", color: "#b30010" },
-  { icon: <WorkOutlineIcon />, title: "Recruitment ATS", desc: "Public careers page, pipeline, offer letters, referrals.", bg: "#F4EDFA", color: "#8a3fb5" },
-  { icon: <AutoModeOutlinedIcon />, title: "Workflows & Analytics", desc: "Custom workflows, DEI, attrition risk, integrations.", bg: "#FFF4D6", color: "#8a6600" },
+const MODULE_PILLS = [
+  "Attendance & geo",
+  "Leave & shifts",
+  "Payroll · PF/ESI",
+  "Performance",
+  "Recruitment",
+  "Onboarding",
+  "Helpdesk",
+  "Analytics",
+  "Documents",
+  "Workflows",
 ];
 
-const STATS = [
-  { label: "Modules", value: "50+" },
-  { label: "States supported (PT)", value: "10" },
-  { label: "Statutory forms", value: "6" },
-  { label: "Integrations", value: "Slack · Teams · SSO" },
+const BENTO = [
+  {
+    num: "01",
+    title: "People & organization",
+    desc: "Directory, org chart, profiles, and role-aware access for every team size.",
+    className: "mg-landing__bento-item--wide",
+    variant: "",
+  },
+  {
+    num: "02",
+    title: "Time that matches reality",
+    desc: "Check-in, calendars, regularization, and manager approvals without spreadsheet chaos.",
+    className: "mg-landing__bento-item--tall",
+    variant: "mg-landing__bento-card--forest",
+  },
+  {
+    num: "03",
+    title: "Pay & statutory",
+    desc: "Indian compliance built in — PF, ESI, TDS, Form 16, state-wise PT.",
+    className: "mg-landing__bento-item--half",
+    variant: "mg-landing__bento-card--copper",
+  },
+  {
+    num: "04",
+    title: "Hire to retire",
+    desc: "ATS, offers, onboarding checklists, and clean offboarding.",
+    className: "mg-landing__bento-item--half",
+    variant: "",
+  },
+  {
+    num: "05",
+    title: "Insight, not noise",
+    desc: "Dashboards, workflows, and integrations that help HR act — not just report.",
+    className: "mg-landing__bento-item--third",
+    variant: "",
+  },
 ];
+
+const STEPS = [
+  {
+    n: "01",
+    title: "Sign in to workspace",
+    text: "Use your company credentials. MG Works routes you to the right dashboard by role.",
+  },
+  {
+    n: "02",
+    title: "Run HR in one place",
+    text: "Leave, payroll, people, and projects share one system — fewer tabs, fewer exports.",
+  },
+  {
+    n: "03",
+    title: "Stay compliant",
+    text: "Policies, audit trails, and India-specific payroll rules stay aligned as you scale.",
+  },
+];
+
+const fade = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" },
+  transition: { duration: 0.5 },
+};
 
 export default function LandingPage() {
-  const navigate = useNavigate();
-
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-      {/* Top bar */}
-      <Box
-        sx={{
-          position: "sticky",
-          top: 0,
-          zIndex: 10,
-          bgcolor: "background.default",
-          borderBottom: "1px solid",
-          borderColor: "divider",
-          backdropFilter: "blur(8px)",
-        }}
-      >
-        <Container maxWidth="lg">
-          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ py: 2 }}>
-            <Stack direction="row" spacing={1.25} alignItems="center">
-              <Box
-                sx={{
-                  width: 38, height: 38, borderRadius: 2,
-                  background: "linear-gradient(135deg, #6C50BF 0%, #492ba3 100%)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  color: "white", fontWeight: 800, fontSize: 16,
-                }}
-              >
-                IU
-              </Box>
-              <Box>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, lineHeight: 1 }}>InfyU</Typography>
-                <Typography sx={{ fontSize: 10, color: "text.secondary", letterSpacing: "0.08em", fontWeight: 600 }}>HRMS PORTAL</Typography>
-              </Box>
-            </Stack>
-            <Stack direction="row" spacing={1.5} alignItems="center">
-              <Button component={Link} to="/careers" sx={{ color: "text.primary", fontWeight: 600 }}>
-                Careers
-              </Button>
-              <Button
-                component={Link}
-                to="/login"
-                variant="contained"
-                endIcon={<LoginOutlinedIcon />}
-                sx={{ fontWeight: 600 }}
-              >
-                Sign in
-              </Button>
-            </Stack>
-          </Stack>
-        </Container>
-      </Box>
+    <motion.div
+      className="mg-landing"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
+      <motion.div
+        className="mg-landing__grain"
+        aria-hidden
+        animate={{ opacity: [0.03, 0.05, 0.03] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-      {/* Hero */}
-      <Box
-        sx={{
-          position: "relative",
-          overflow: "hidden",
-          py: { xs: 8, md: 14 },
-          background: "linear-gradient(135deg, #EDE8FA 0%, #F4EDFA 50%, #EDF3FA 100%)",
-        }}
-      >
-        <Box
-          sx={{
-            position: "absolute", top: -200, right: -100, width: 600, height: 600,
-            background: "radial-gradient(circle, rgba(108,80,191,0.15) 0%, transparent 70%)",
-            borderRadius: "50%", pointerEvents: "none",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute", bottom: -150, left: -100, width: 400, height: 400,
-            background: "radial-gradient(circle, rgba(65,120,229,0.12) 0%, transparent 70%)",
-            borderRadius: "50%", pointerEvents: "none",
-          }}
-        />
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-          <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={7}>
-              <Chip
-                icon={<BoltIcon sx={{ color: "#6C50BF !important" }} />}
-                label="The one-stop HRMS for modern teams"
-                sx={{
-                  bgcolor: "rgba(255,255,255,0.9)", color: "#6C50BF", fontWeight: 600, mb: 3,
-                  border: "1px solid rgba(108,80,191,0.2)", fontSize: 12,
-                }}
-              />
-              <Typography sx={{ fontSize: { xs: "2.25rem", md: "3.5rem" }, fontWeight: 800, lineHeight: 1.1, mb: 2, color: "text.primary" }}>
-                Manage people,{" "}
-                <Box
-                  component="span"
-                  sx={{
-                    background: "linear-gradient(135deg, #6C50BF 0%, #4178E5 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  pay, and performance
-                </Box>{" "}
-                in one place.
-              </Typography>
-              <Typography sx={{ fontSize: { xs: "1rem", md: "1.15rem" }, color: "text.secondary", mb: 4, maxWidth: 580 }}>
-                Attendance, leave, payroll, onboarding, performance reviews, recruitment, analytics — every HR workflow your team needs, built with Indian compliance in mind.
-              </Typography>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <Button
-                  component={Link}
-                  to="/login"
-                  variant="contained"
-                  size="large"
-                  endIcon={<ArrowForwardIcon />}
-                  sx={{ px: 4, py: 1.5, fontSize: 15 }}
-                >
-                  Sign in to your workspace
-                </Button>
-                <Button
-                  component={Link}
-                  to="/careers"
-                  variant="outlined"
-                  size="large"
-                  sx={{
-                    px: 4, py: 1.5, fontSize: 15,
-                    bgcolor: "rgba(255,255,255,0.6)",
-                    borderColor: "divider",
-                    color: "text.primary",
-                    "&:hover": { bgcolor: "white" },
-                  }}
-                >
-                  Explore careers
-                </Button>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} md={5}>
-              <Box sx={{ position: "relative" }}>
-                <Card
-                  sx={{
-                    borderRadius: 4,
-                    overflow: "hidden",
-                    boxShadow: "0 30px 60px rgba(108,80,191,0.2)",
-                    transform: { md: "rotate(-2deg)" },
-                  }}
-                >
-                  <Box sx={{ background: "linear-gradient(135deg, #6C50BF 0%, #4178E5 100%)", p: 3, color: "white" }}>
-                    <Typography sx={{ fontSize: 11, opacity: 0.9, letterSpacing: "0.1em", fontWeight: 600 }}>
-                      GOOD MORNING, ADMIN
-                    </Typography>
-                    <Typography sx={{ fontSize: 26, fontWeight: 700, mt: 0.5 }}>Today's snapshot</Typography>
-                    <Grid container spacing={2} sx={{ mt: 1 }}>
-                      <Grid item xs={4}>
-                        <Typography sx={{ fontSize: 22, fontWeight: 800 }}>40</Typography>
-                        <Typography sx={{ fontSize: 11, opacity: 0.9 }}>employees</Typography>
-                      </Grid>
-                      <Grid item xs={4}>
-                        <Typography sx={{ fontSize: 22, fontWeight: 800 }}>159</Typography>
-                        <Typography sx={{ fontSize: 11, opacity: 0.9 }}>leaves</Typography>
-                      </Grid>
-                      <Grid item xs={4}>
-                        <Typography sx={{ fontSize: 22, fontWeight: 800 }}>₹32L</Typography>
-                        <Typography sx={{ fontSize: 11, opacity: 0.9 }}>payroll</Typography>
-                      </Grid>
-                    </Grid>
-                  </Box>
-                  <Box sx={{ p: 3, bgcolor: "background.paper" }}>
-                    {["New Engineer joined", "Payroll for Mar completed", "3 leave approvals pending"].map((t, i) => (
-                      <Stack key={i} direction="row" spacing={1.5} alignItems="center" sx={{ mb: i < 2 ? 2 : 0 }}>
-                        <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: ["#39c645", "#4178E5", "#f9bc06"][i] }} />
-                        <Typography sx={{ fontSize: 13, color: "text.primary" }}>{t}</Typography>
-                      </Stack>
-                    ))}
-                  </Box>
-                </Card>
-              </Box>
-            </Grid>
-          </Grid>
-
-          <Grid container spacing={2} sx={{ mt: { xs: 6, md: 10 } }}>
-            {STATS.map((s) => (
-              <Grid item xs={6} md={3} key={s.label}>
-                <Box sx={{ textAlign: "center", py: 2 }}>
-                  <Typography sx={{ fontSize: { xs: 20, md: 28 }, fontWeight: 800, color: "primary.main" }}>
-                    {s.value}
-                  </Typography>
-                  <Typography sx={{ fontSize: 12, color: "text.secondary", fontWeight: 500 }}>{s.label}</Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* Features grid */}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
-        <Box sx={{ textAlign: "center", mb: 6 }}>
-          <Typography sx={{ fontSize: { xs: "1.75rem", md: "2.5rem" }, fontWeight: 800, mb: 1.5 }}>
-            Everything an HR team needs
-          </Typography>
-          <Typography sx={{ fontSize: 16, color: "text.secondary", maxWidth: 640, mx: "auto" }}>
-            Fifty+ modules built from the ground up for the Indian employment lifecycle. Replace three tools with one.
-          </Typography>
-        </Box>
-        <Grid container spacing={3}>
-          {FEATURES.map((f, i) => (
-            <Grid item xs={12} sm={6} md={4} key={i}>
-              <Card sx={{ height: "100%", p: 3, border: "1px solid", borderColor: "divider", bgcolor: "background.default", transition: "all 0.25s", "&:hover": { borderColor: "primary.main", transform: "translateY(-4px)", boxShadow: "0 20px 40px rgba(108,80,191,0.1)" } }}>
-                <Box
-                  sx={{
-                    width: 52, height: 52, borderRadius: 3,
-                    bgcolor: f.bg, color: f.color,
-                    display: "flex", alignItems: "center", justifyContent: "center", mb: 2.5,
-                  }}
-                >
-                  {React.cloneElement(f.icon, { sx: { fontSize: 26 } })}
-                </Box>
-                <Typography sx={{ fontSize: 17, fontWeight: 700, mb: 1 }}>{f.title}</Typography>
-                <Typography sx={{ fontSize: 13.5, color: "text.secondary", lineHeight: 1.6 }}>{f.desc}</Typography>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-
-      {/* CTA */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 10 } }}>
-        <Card
-          sx={{
-            p: { xs: 4, md: 6 },
-            borderRadius: 5,
-            background: "linear-gradient(135deg, #6C50BF 0%, #492ba3 50%, #4178E5 100%)",
-            color: "white",
-            border: "none",
-            position: "relative",
-            overflow: "hidden",
-            textAlign: "center",
-            "&::before": {
-              content: '""',
-              position: "absolute", top: -100, left: -100, width: 300, height: 300,
-              background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)",
-              borderRadius: "50%",
-            },
-            "&::after": {
-              content: '""',
-              position: "absolute", bottom: -100, right: -100, width: 300, height: 300,
-              background: "radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%)",
-              borderRadius: "50%",
-            },
-          }}
+      <header className="mg-landing__nav">
+        <motion.div
+          className="flex items-center gap-3"
+          initial={{ opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
         >
-          <Box sx={{ position: "relative", zIndex: 1 }}>
-            <Typography sx={{ fontSize: { xs: "1.5rem", md: "2.25rem" }, fontWeight: 800, mb: 1 }}>
-              Ready to simplify HR?
-            </Typography>
-            <Typography sx={{ fontSize: 15, opacity: 0.9, mb: 3, maxWidth: 540, mx: "auto" }}>
-              Sign in to your InfyU workspace to manage your organization with modern, compliant HR tooling.
-            </Typography>
-            <Button
-              component={Link}
-              to="/login"
-              variant="contained"
-              size="large"
-              endIcon={<ArrowForwardIcon />}
-              sx={{
-                bgcolor: "white", color: "primary.main", px: 4, py: 1.5, fontSize: 15, fontWeight: 700,
-                "&:hover": { bgcolor: "grey.100" },
-              }}
-            >
-              Sign in now
-            </Button>
-          </Box>
-        </Card>
-      </Container>
+          <motion.div className="mg-landing__logo-mark">MG</motion.div>
+          <div>
+            <div className="mg-landing__logo-text">MG Works</div>
+            <motion.div className="mg-landing__logo-sub">Human resources platform</motion.div>
+          </div>
+        </motion.div>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link to="/careers" className="mg-landing__nav-link hidden sm:inline-flex">
+            Careers
+          </Link>
+          <Link to="/login" className="mg-landing__btn mg-landing__btn--primary">
+            Enter workspace
+            <ArrowForwardIcon sx={{ fontSize: 18 }} />
+          </Link>
+        </div>
+      </header>
 
-      {/* Footer */}
-      <Box sx={{ bgcolor: "background.paper", borderTop: "1px solid", borderColor: "divider", py: 3 }}>
-        <Container maxWidth="lg">
-          <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems="center" spacing={1.5}>
-            <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-              © {new Date().getFullYear()} InfyU Labs · HRMS Portal
-            </Typography>
-            <Stack direction="row" spacing={2}>
-              <Button size="small" component={Link} to="/careers" sx={{ fontSize: 12, color: "text.secondary" }}>
-                Careers
-              </Button>
-              <Button size="small" component={Link} to="/login" sx={{ fontSize: 12, color: "text.secondary" }}>
-                Sign in
-              </Button>
-            </Stack>
-          </Stack>
-        </Container>
-      </Box>
-    </Box>
+      <section className="mg-landing__hero">
+        <div>
+          <motion.span
+            className="mg-landing__eyebrow"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+          >
+            Crafted HRMS · by Manas Gupta
+          </motion.span>
+          <motion.h1
+            className="mg-landing__title"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.55 }}
+          >
+            HR operations,
+            <br />
+            <em>designed like product.</em>
+          </motion.h1>
+          <motion.p
+            className="mg-landing__lead"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35 }}
+          >
+            MG Works is a full-stack HR workspace — not a template reskin. One place for people,
+            time, pay, and growth, with an interface built for clarity over clutter.
+          </motion.p>
+          <motion.div
+            className="mg-landing__hero-actions"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+          >
+            <Link to="/login" className="mg-landing__btn mg-landing__btn--copper">
+              Sign in
+              <ArrowForwardIcon sx={{ fontSize: 18 }} />
+            </Link>
+            <Link to="/careers" className="mg-landing__btn mg-landing__btn--ghost">
+              Open roles
+            </Link>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="mg-landing__preview"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+        >
+          <div className="mg-landing__preview-stack">
+            <div className="mg-landing__preview-card">
+              <div className="mg-landing__preview-label">Today · People</div>
+              <div className="mg-landing__preview-stat">Team pulse</div>
+              <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: "var(--mg-l-muted)" }}>
+                3 approvals · 2 onboardings · 1 payroll run scheduled
+              </p>
+            </div>
+            <motion.div
+              className="mg-landing__preview-card mg-landing__preview-card--offset mg-landing__preview-card--dark"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <div className="mg-landing__preview-label">MG Works workspace</div>
+              <div className="mg-landing__preview-stat" style={{ fontSize: "1.35rem" }}>
+                Dashboard · Leave · Pay
+              </div>
+              <p style={{ margin: "0.5rem 0 0", fontSize: "0.8rem", opacity: 0.75 }}>
+                Role-aware navigation · Real modules · No mock shell
+              </p>
+            </motion.div>
+            <div className="mg-landing__preview-card" style={{ marginLeft: "0.75rem" }}>
+              <div className="mg-landing__preview-label">Compliance</div>
+              <div className="mg-landing__preview-stat" style={{ color: "var(--mg-l-forest)" }}>
+                India-ready
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      <motion.div className="mg-landing__pill-row" {...fade} aria-label="Module highlights">
+        {MODULE_PILLS.map((label) => (
+          <span key={label} className="mg-landing__pill">
+            {label}
+          </span>
+        ))}
+      </motion.div>
+
+      <section className="mg-landing__section" aria-labelledby="capabilities-heading">
+        <div className="mg-landing__section-head">
+          <div>
+            <h2 id="capabilities-heading" className="mg-landing__section-title">
+              What lives inside MG Works
+            </h2>
+          </div>
+          <p className="mg-landing__section-desc">
+            A bento of real modules — attendance through analytics — wired to your backend, not
+            placeholder cards.
+          </p>
+        </div>
+        <motion.div className="mg-landing__bento">
+          {BENTO.map((item, i) => (
+            <motion.div
+              key={item.num}
+              className={`mg-landing__bento-item ${item.className}`}
+              {...fade}
+              transition={{ delay: i * 0.06, duration: 0.45 }}
+            >
+              <article className={`mg-landing__bento-card ${item.variant}`}>
+                <div className="mg-landing__bento-num">{item.num}</div>
+                <h3 className="mg-landing__bento-title">{item.title}</h3>
+                <p className="mg-landing__bento-desc">{item.desc}</p>
+              </article>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      <section className="mg-landing__section" aria-labelledby="how-heading">
+        <div className="mg-landing__section-head">
+          <h2 id="how-heading" className="mg-landing__section-title">
+            How teams use it
+          </h2>
+        </div>
+        <div className="mg-landing__steps">
+          {STEPS.map((step, i) => (
+            <motion.article
+              key={step.n}
+              className="mg-landing__step"
+              {...fade}
+              transition={{ delay: i * 0.08 }}
+            >
+              <div className="mg-landing__step-num">{step.n}</div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mg-landing__cta" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Your workspace is one sign-in away</h2>
+        <p>
+          MG Works — human resources platform built as a serious product. Enter with your company
+          account to open the full HRMS.
+        </p>
+        <div className="mg-landing__cta-actions">
+          <Link to="/login" className="mg-landing__btn mg-landing__btn--copper">
+            Go to sign in
+            <ArrowForwardIcon sx={{ fontSize: 18 }} />
+          </Link>
+          <Link
+            to="/careers"
+            className="mg-landing__btn mg-landing__btn--ghost"
+            style={{ borderColor: "rgba(243,240,232,0.35)", color: "#f3f0e8" }}
+          >
+            Careers
+          </Link>
+        </div>
+      </section>
+
+      <footer className="mg-landing__footer">
+        <span>© {new Date().getFullYear()} MG Works · Manas Gupta</span>
+        <div className="flex gap-4">
+          <Link to="/careers">Careers</Link>
+          <Link to="/login">Sign in</Link>
+        </div>
+      </footer>
+    </motion.div>
   );
 }

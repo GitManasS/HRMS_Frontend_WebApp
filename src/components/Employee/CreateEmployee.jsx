@@ -418,7 +418,7 @@ const EmployeeForm = () => {
         <FileUploadBox
           name="panCard"
           label="PAN Card"
-          required={true}
+          required={false}
           accept=".pdf,.jpg,.jpeg,.png"
           file={files.panCard}
         />
@@ -427,7 +427,7 @@ const EmployeeForm = () => {
         <FileUploadBox
           name="aadharCard"
           label="Aadhar Card"
-          required={true}
+          required={false}
           accept=".pdf,.jpg,.jpeg,.png"
           file={files.aadharCard}
         />

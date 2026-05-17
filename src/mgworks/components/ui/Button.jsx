@@ -3,10 +3,10 @@ import { cn } from "../../lib/cn";
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-glow hover:shadow-lg hover:from-violet-500 hover:to-fuchsia-500",
-  ghost: "bg-mg-subtle text-mg-text border border-mg-border hover:bg-mg-subtle-hover dark:bg-white/5 dark:hover:bg-white/10",
+    "bg-mg-accent text-white shadow-glow hover:brightness-105 active:scale-[0.98]",
+  ghost: "bg-mg-subtle text-mg-text border border-mg-border hover:bg-mg-subtle-hover",
   outline:
-    "border border-mg-accent/50 text-mg-accent-bright bg-transparent hover:bg-violet-500/10",
+    "border border-mg-accent/40 text-mg-accent bg-transparent hover:bg-mg-accent-soft",
 };
 
 export default function Button({

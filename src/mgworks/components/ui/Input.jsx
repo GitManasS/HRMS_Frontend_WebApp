@@ -14,7 +14,7 @@ export default function Input({ label, error, className, id, ...rest }) {
         id={inputId}
         className={cn(
           "mg-focus-ring w-full rounded-xl border border-mg-border bg-mg-surface/80 px-3.5 py-2.5 text-sm text-mg-text placeholder:text-mg-muted/70 dark:bg-mg-surface/80",
-          "focus:border-mg-accent/50",
+          "focus:border-mg-accent",
           error && "border-rose-500/50",
           className
         )}
